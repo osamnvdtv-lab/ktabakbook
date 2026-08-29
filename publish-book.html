@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>نشر كتاب | كتابك</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body{
+font-family:Arial,Tahoma,sans-serif;
+background:#f6f5fa;
+color:#252331;
+line-height:1.7;
+}
+
+.container{
+width:min(850px,calc(100% - 20px));
+margin:20px auto;
+}
+
+.header{
+background:linear-gradient(135deg,#201b38,#635bff,#8b5cf6);
+color:#fff;
+padding:25px;
+border-radius:22px;
+margin-bottom:18px;
+}
+
+.header h1{
+margin-bottom:6px;
+}
+
+.card{
+background:#fff;
+border:1px solid #e8e6ef;
+border-radius:18px;
+padding:22px;
+box-shadow:0 8px 25px rgba(40,30,80,.06);
+}
+
+.field{
+margin-bottom:17px;
+}
+
+label{
+display:block;
+margin-bottom:7px;
+font-weight:bold;
+}
+
+input,
+textarea,
+select{
+width:100%;
+border:1px solid #ddd9e8;
+border-radius:11px;
+padding:12px;
+font:inherit;
+background:#fff;
+}
+
+textarea{
+min-height:120px;
+resize:vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+outline:none;
+border-color:#635bff;
+}
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+button{
+border:0;
+cursor:pointer;
+font:inherit;
+border-radius:11px;
+padding:13px 18px;
+}
+
+button:disabled{
+opacity:.6;
+cursor:not-allowed;
+}
+
+.primary{
+background:#635bff;
+color:#fff;
+width:100%;
+}
+
+.secondary{
+background:#eeeafc;
+color:#635bff;
+}
+
+.message{
+padding:14px;
+border-radius:11px;
+margin-bottom:15px;
+}
+
+.error{
+background:#fde2e2;
+color:#a61b1b;
+}
+
+.success{
+background:#dcfce7;
+color:#166534;
+}
+
+.info{
+background:#eef2ff;
+color:#3730a3;
+padding:14px;
+border-radius:11px;
+margin-top:10px;
+}
+
+.small{
+font-size:13px;
+color:#777383;
+}
+
+.source-box{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+margin-top:10px;
+}
+
+.source-option{
+border:2px solid #e4e0ef;
+border-radius:14px;
+padding:18px;
+text-align:center;
+cursor:pointer;
+transition:.2s;
+background:#fff;
+}
+
+.source-option:hover{
+border-color:#8b5cf6;
+transform:translateY(-2px);
+}
+
+.source-option.active{
+border-color:#635bff;
+background:#f0eeff;
+}
+
+.source-option input{
+display:none;
+}
+
+.source-icon{
+display:block;
+font-size:35px;
+margin-bottom:5px;
+}
+
+.source-title{
+font-weight:bold;
+display:block;
+}
+
+.source-desc{
+font-size:12px;
+color:#777383;
+display:block;
+}
+
+.source-content{
+display:none;
+margin-top:15px;
+}
+
+.source-content.show{
+display:block;
+}
+
+.url-input{
+direction:ltr;
+text-align:left;
+}
+
+.cover-preview-box{
+margin-top:10px;
+}
+
+#coverPreview{
+display:none;
+width:140px;
+height:190px;
+object-fit:cover;
+border-radius:12px;
+border:1px solid #ddd;
+}
+
+.progress{
+display:none;
+margin-top:15px;
+}
+
+.progress-bar{
+height:9px;
+background:#eee;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progress-fill{
+width:0%;
+height:100%;
+background:#635bff;
+transition:.2s;
+}
+
+.result-box{
+display:none;
+margin-top:15px;
+padding:15px;
+background:#f7f6fb;
+border-radius:12px;
+word-break:break-all;
+}
+
+@media(max-width:600px){
+
+.row{
+grid-template-columns:1fr;
+}
+
+.source-box{
+grid-template-columns:1fr;
+}
+
+.container{
+width:calc(100% - 15px);
+}
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="header">
+
+<h1>
+📚 نشر كتاب جديد
+</h1>
+
+<p>
+انشر كتابك على منصة كتابك.
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+
+<div id="message"></div>
+
+
+
+<form id="bookForm">
+
+
+<!-- =========================
+العنوان
+========================= -->
+
+<div class="field">
+
+<label>
+عنوان الكتاب *
+</label>
+
+<input
+id="title"
+type="text"
+placeholder="اكتب عنوان الكتاب"
+required>
+
+</div>
+
+
+
+<!-- =========================
+التصنيف والنوع
+========================= -->
+
+<div class="row">
+
+
+<div class="field">
+
+<label>
+التصنيف *
+</label>
+
+<select
+id="category"
+required>
+
+<option value="">
+اختر التصنيف
+</option>
+
+<option value="روايات">
+📖 روايات
+</option>
+
+<option value="رعب">
+👻 رعب
+</option>
+
+<option value="خيال">
+🪄 خيال
+</option>
+
+<option value="تطوير الذات">
+🧠 تطوير الذات
+</option>
+
+<option value="التقنية">
+💻 التقنية
+</option>
+
+<option value="التعليم">
+🎓 التعليم
+</option>
+
+<option value="أخرى">
+📚 أخرى
+</option>
+
+</select>
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+نوع الكتاب *
+</label>
+
+<select id="bookType">
+
+<option value="free">
+🆓 مجاني
+</option>
+
+<option value="paid">
+💰 مدفوع
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+
+<!-- =========================
+السعر
+========================= -->
+
+<div
+class="field"
+id="priceField"
+style="display:none;">
+
+<label>
+السعر
+</label>
+
+<input
+id="price"
+type="number"
+min="0"
+step="0.01"
+placeholder="مثال: 49">
+
+</div>
+
+
+
+<!-- =========================
+الوصف
+========================= -->
+
+<div class="field">
+
+<label>
+وصف الكتاب
+</label>
+
+<textarea
+id="description"
+placeholder="اكتب وصفًا مختصرًا عن الكتاب"></textarea>
+
+</div>
+
+
+
+<!-- =========================
+الغلاف
+========================= -->
+
+<div class="field">
+
+<label>
+🖼️ صورة الغلاف
+</label>
+
+<input
+id="cover"
+type="file"
+accept="image/*">
+
+<div class="small">
+
+اختر صورة غلاف للكتاب.
+
+</div>
+
+
+<div class="cover-preview-box">
+
+<img
+id="coverPreview"
+alt="معاينة الغلاف">
+
+</div>
+
+</div>
+
+
+
+<!-- =========================
+مصدر الكتاب
+========================= -->
+
+<div class="field">
+
+<label>
+📚 طريقة إضافة الكتاب *
+</label>
+
+
+<div class="source-box">
+
+
+<!-- PDF -->
+
+<label
+class="source-option active"
+id="pdfOption">
+
+<input
+type="radio"
+name="fileSource"
+value="pdf"
+checked>
+
+<span class="source-icon">
+📄
+</span>
+
+<span class="source-title">
+رفع PDF / EPUB
+</span>
+
+<span class="source-desc">
+من جهازك
+</span>
+
+</label>
+
+
+
+<!-- GOOGLE DRIVE -->
+
+<label
+class="source-option"
+id="driveOption">
+
+<input
+type="radio"
+name="fileSource"
+value="google_drive">
+
+<span class="source-icon">
+☁️
+</span>
+
+<span class="source-title">
+Google Drive
+</span>
+
+<span class="source-desc">
+ضع رابط الكتاب
+</span>
+
+</label>
+
+
+</div>
+
+
+
+<!-- PDF CONTENT -->
+
+<div
+class="source-content show"
+id="pdfContent">
+
+<input
+id="bookFile"
+type="file"
+accept=".pdf,.epub,application/pdf,application/epub+zip">
+
+<div class="small">
+
+الصيغ المدعومة:
+PDF و EPUB.
+
+<br>
+
+الحد الأقصى:
+50 ميجابايت.
+
+</div>
+
+</div>
+
+
+
+<!-- DRIVE CONTENT -->
+
+<div
+class="source-content"
+id="driveContent">
+
+<input
+id="driveUrl"
+class="url-input"
+type="url"
+placeholder="https://drive.google.com/file/d/...">
+
+<div class="info">
+
+☁️ ارفع الكتاب إلى Google Drive أولًا.
+
+<br><br>
+
+ثم اضغط مشاركة، واختر:
+
+<strong>
+أي شخص لديه الرابط
+</strong>
+
+واجعل الصلاحية:
+
+<strong>
+مشاهد
+</strong>
+
+ثم انسخ الرابط وضعه هنا.
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+<!-- =========================
+زر النشر
+========================= -->
+
+<button
+type="submit"
+class="primary"
+id="submitButton">
+
+📚 نشر الكتاب
+
+</button>
+
+
+
+<!-- =========================
+التقدم
+========================= -->
+
+<div
+class="progress"
+id="progress">
+
+<div class="small">
+
+جاري نشر الكتاب...
+
+</div>
+
+<br>
+
+<div class="progress-bar">
+
+<div
+class="progress-fill"
+id="progressFill">
+</div>
+
+</div>
+
+</div>
+
+
+
+<div
+class="result-box"
+id="resultBox">
+
+</div>
+
+
+</form>
+
+
+
+<br>
+
+
+<button
+type="button"
+class="secondary"
+onclick="window.location.href='author-room.html'">
+
+← العودة إلى غرفة المؤلف
+
+</button>
+
+
+</div>
+
+</div>
+
+
+
+<script
+src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+</script>
+
+
+<script>
+
+/* =====================================================
+SUPABASE
+===================================================== */
+
+const SUPABASE_URL =
+"https://lzxycymwqqbfxbhxzsua.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_lWK8vtMhmbQYil2j5-mNDQ_ilQfj4KR";
+
+const db =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_PUBLISHABLE_KEY
+);
+
+
+
+/* =====================================================
+ELEMENTS
+===================================================== */
+
+const form =
+document.getElementById("bookForm");
+
+const message =
+document.getElementById("message");
+
+const submitButton =
+document.getElementById("submitButton");
+
+const progress =
+document.getElementById("progress");
+
+const progressFill =
+document.getElementById("progressFill");
+
+
+
+/* =====================================================
+ESCAPE
+===================================================== */
+
+function escapeHtml(text){
+
+const div =
+document.createElement("div");
+
+div.textContent =
+String(text ?? "");
+
+return div.innerHTML;
+
+}
+
+
+
+/* =====================================================
+MESSAGE
+===================================================== */
+
+function showMessage(
+text,
+type
+){
+
+if(!text){
+
+message.innerHTML =
+"";
+
+return;
+
+}
+
+message.innerHTML =
+`
+<div class="message ${type}">
+${escapeHtml(text)}
+</div>
+`;
+
+}
+
+
+
+/* =====================================================
+PROGRESS
+===================================================== */
+
+function setProgress(
+value
+){
+
+progress.style.display =
+"block";
+
+progressFill.style.width =
+value + "%";
+
+}
+
+
+
+/* =====================================================
+BOOK TYPE
+===================================================== */
+
+document
+.getElementById("bookType")
+.addEventListener(
+"change",
+function(){
+
+const priceField =
+document.getElementById(
+"priceField"
+);
+
+const price =
+document.getElementById(
+"price"
+);
+
+if(
+this.value === "paid"
+){
+
+priceField.style.display =
+"block";
+
+}else{
+
+priceField.style.display =
+"none";
+
+price.value =
+"";
+
+}
+
+}
+);
+
+
+
+/* =====================================================
+SOURCE SWITCH
+===================================================== */
+
+const sourceRadios =
+document.querySelectorAll(
+'input[name="fileSource"]'
+);
+
+
+sourceRadios.forEach(
+function(radio){
+
+radio.addEventListener(
+"change",
+updateSource
+);
+
+}
+);
+
+
+function updateSource(){
+
+const checked =
+document.querySelector(
+'input[name="fileSource"]:checked'
+);
+
+if(!checked){
+
+return;
+
+}
+
+const source =
+checked.value;
+
+
+document
+.querySelectorAll(
+".source-option"
+)
+.forEach(
+function(option){
+
+option.classList.remove(
+"active"
+);
+
+}
+);
+
+
+document
+.querySelectorAll(
+".source-content"
+)
+.forEach(
+function(content){
+
+content.classList.remove(
+"show"
+);
+
+}
+);
+
+
+if(
+source === "pdf"
+){
+
+document
+.getElementById(
+"pdfOption"
+)
+.classList.add(
+"active"
+);
+
+document
+.getElementById(
+"pdfContent"
+)
+.classList.add(
+"show"
+);
+
+}
+
+
+if(
+source === "google_drive"
+){
+
+document
+.getElementById(
+"driveOption"
+)
+.classList.add(
+"active"
+);
+
+document
+.getElementById(
+"driveContent"
+)
+.classList.add(
+"show"
+);
+
+}
+
+}
+
+
+
+/* =====================================================
+COVER PREVIEW
+===================================================== */
+
+document
+.getElementById("cover")
+.addEventListener(
+"change",
+function(){
+
+const file =
+this.files[0];
+
+const preview =
+document.getElementById(
+"coverPreview"
+);
+
+
+if(!file){
+
+preview.style.display =
+"none";
+
+preview.removeAttribute(
+"src"
+);
+
+return;
+
+}
+
+
+if(
+!file.type ||
+!file.type.startsWith(
+"image/"
+)
+){
+
+showMessage(
+"اختر صورة صحيحة للغلاف.",
+"error"
+);
+
+this.value =
+"";
+
+return;
+
+}
+
+
+if(
+preview.dataset.url
+){
+
+URL.revokeObjectURL(
+preview.dataset.url
+);
+
+}
+
+
+const url =
+URL.createObjectURL(
+file
+);
+
+
+preview.dataset.url =
+url;
+
+preview.src =
+url;
+
+preview.style.display =
+"block";
+
+}
+);
+
+
+
+/* =====================================================
+VALID URL
+===================================================== */
+
+function validUrl(
+value
+){
+
+try{
+
+const url =
+new URL(value);
+
+return (
+url.protocol === "http:" ||
+url.protocol === "https:"
+);
+
+}catch{
+
+return false;
+
+}
+
+}
+
+
+
+/* =====================================================
+GOOGLE DRIVE URL
+===================================================== */
+
+function normalizeGoogleDriveUrl(
+value
+){
+
+const url =
+value.trim();
+
+
+/*
+الرابط الأصلي يعمل في المتصفح.
+نحتفظ به كما هو.
+*/
+
+return url;
+
+}
+
+
+
+/* =====================================================
+UPLOAD FILE
+===================================================== */
+
+async function uploadFile(
+file,
+folder,
+userId
+){
+
+if(!file){
+
+return null;
+
+}
+
+
+if(!userId){
+
+throw new Error(
+"لم يتم العثور على حساب المستخدم."
+);
+
+}
+
+
+const extension =
+file.name.includes(".")
+?
+file.name
+.split(".")
+.pop()
+.toLowerCase()
+:
+"file";
+
+
+let safeName =
+file.name
+.replace(
+/[^a-zA-Z0-9._-]/g,
+"_"
+);
+
+
+if(!safeName){
+
+safeName =
+"file." +
+extension;
+
+}
+
+
+const randomPart =
+Math.random()
+.toString(36)
+.substring(
+2,
+10
+);
+
+
+const fileName =
+Date.now() +
+"-" +
+randomPart +
+"-" +
+safeName;
+
+
+const path =
+userId +
+"/" +
+folder +
+"/" +
+fileName;
+
+
+const result =
+await db.storage
+.from("books")
+.upload(
+path,
+file,
+{
+cacheControl:"3600",
+upsert:false,
+contentType:
+file.type ||
+"application/octet-stream"
+}
+);
+
+
+if(result.error){
+
+console.error(
+"Storage error:",
+result.error
+);
+
+throw new Error(
+"تعذر رفع الملف: " +
+result.error.message
+);
+
+}
+
+
+const publicResult =
+db.storage
+.from("books")
+.getPublicUrl(
+result.data.path
+);
+
+
+const publicUrl =
+publicResult
+?.data
+?.publicUrl;
+
+
+if(!publicUrl){
+
+throw new Error(
+"تعذر إنشاء رابط الملف."
+);
+
+}
+
+
+return publicUrl;
+
+}
+
+
+
+/* =====================================================
+PUBLISH
+===================================================== */
+
+async function publishBook(){
+
+try{
+
+
+submitButton.disabled =
+true;
+
+submitButton.textContent =
+"جاري النشر...";
+
+
+showMessage(
+"",
+"success"
+);
+
+setProgress(5);
+
+
+
+/* =========================
+USER
+========================= */
+
+const authResult =
+await db.auth.getUser();
+
+
+if(authResult.error){
+
+throw new Error(
+"تعذر التحقق من تسجيل الدخول: " +
+authResult.error.message
+);
+
+}
+
+
+const user =
+authResult
+.data
+?.user;
+
+
+if(!user){
+
+throw new Error(
+"يجب تسجيل الدخول أولًا."
+);
+
+}
+
+
+setProgress(10);
+
+
+
+/* =========================
+AUTHOR
+========================= */
+
+const authorResult =
+await db
+.from("authors")
+.select(
+"full_name,status"
+)
+.eq(
+"user_id",
+user.id
+)
+.maybeSingle();
+
+
+if(authorResult.error){
+
+throw new Error(
+"تعذر تحميل بيانات المؤلف: " +
+authorResult.error.message
+);
+
+}
+
+
+const author =
+authorResult.data;
+
+
+if(!author){
+
+throw new Error(
+"حسابك غير مسجل كمؤلف."
+);
+
+}
+
+
+if(
+String(
+author.status || ""
+)
+.toLowerCase()
+!==
+"approved"
+){
+
+throw new Error(
+"يجب أن تتم الموافقة على حسابك كمؤلف قبل نشر الكتب."
+);
+
+}
+
+
+setProgress(15);
+
+
+
+/* =========================
+DATA
+========================= */
+
+const title =
+document
+.getElementById("title")
+.value
+.trim();
+
+
+const category =
+document
+.getElementById("category")
+.value;
+
+
+const description =
+document
+.getElementById("description")
+.value
+.trim();
+
+
+const bookType =
+document
+.getElementById("bookType")
+.value;
+
+
+const priceInput =
+document
+.getElementById("price")
+.value;
+
+
+const coverFile =
+document
+.getElementById("cover")
+.files[0];
+
+
+const sourceElement =
+document.querySelector(
+'input[name="fileSource"]:checked'
+);
+
+
+if(!sourceElement){
+
+throw new Error(
+"اختر طريقة إضافة الكتاب."
+);
+
+}
+
+
+const source =
+sourceElement.value;
+
+
+const bookFile =
+document
+.getElementById("bookFile")
+.files[0];
+
+
+const driveUrl =
+document
+.getElementById("driveUrl")
+.value
+.trim();
+
+
+
+/* =========================
+VALIDATION
+========================= */
+
+if(!title){
+
+throw new Error(
+"اكتب عنوان الكتاب."
+);
+
+}
+
+
+if(!category){
+
+throw new Error(
+"اختر تصنيف الكتاب."
+);
+
+}
+
+
+
+/* =========================
+PRICE
+========================= */
+
+let price =
+0;
+
+
+if(
+bookType === "paid"
+){
+
+price =
+Number(priceInput);
+
+
+if(
+!Number.isFinite(price) ||
+price <= 0
+){
+
+throw new Error(
+"اكتب سعرًا صحيحًا للكتاب."
+);
+
+}
+
+}
+
+
+
+/* =========================
+FILE URL
+========================= */
+
+let fileUrl =
+null;
+
+
+/* =========================
+PDF
+========================= */
+
+if(
+source === "pdf"
+){
+
+if(!bookFile){
+
+throw new Error(
+"اختر ملف PDF أو EPUB."
+);
+
+}
+
+
+const extension =
+bookFile.name
+.split(".")
+.pop()
+.toLowerCase();
+
+
+if(
+extension !== "pdf" &&
+extension !== "epub"
+){
+
+throw new Error(
+"ملف الكتاب يجب أن يكون PDF أو EPUB."
+);
+
+}
+
+
+const maxSize =
+50 *
+1024 *
+1024;
+
+
+if(
+bookFile.size >
+maxSize
+){
+
+throw new Error(
+"حجم الملف أكبر من 50 ميجابايت."
+);
+
+}
+
+
+setProgress(35);
+
+
+fileUrl =
+await uploadFile(
+bookFile,
+"files",
+user.id
+);
+
+}
+
+
+
+/* =========================
+GOOGLE DRIVE
+========================= */
+
+if(
+source === "google_drive"
+){
+
+if(!driveUrl){
+
+throw new Error(
+"ضع رابط Google Drive."
+);
+
+}
+
+
+if(
+!validUrl(driveUrl)
+){
+
+throw new Error(
+"رابط Google Drive غير صحيح."
+);
+
+}
+
+
+if(
+!driveUrl.includes(
+"drive.google.com"
+) &&
+!driveUrl.includes(
+"docs.google.com"
+)
+){
+
+throw new Error(
+"يجب وضع رابط من Google Drive."
+);
+
+}
+
+
+fileUrl =
+normalizeGoogleDriveUrl(
+driveUrl
+);
+
+
+setProgress(45);
+
+}
+
+
+
+/* =========================
+FILE REQUIRED
+========================= */
+
+if(!fileUrl){
+
+throw new Error(
+"لم يتم تحديد مصدر الكتاب."
+);
+
+}
+
+
+
+/* =========================
+COVER
+========================= */
+
+let coverUrl =
+null;
+
+
+if(coverFile){
+
+if(
+coverFile.size >
+10 *
+1024 *
+1024
+){
+
+throw new Error(
+"حجم صورة الغلاف أكبر من 10 ميجابايت."
+);
+
+}
+
+
+setProgress(60);
+
+
+coverUrl =
+await uploadFile(
+coverFile,
+"covers",
+user.id
+);
+
+}
+
+
+
+/* =========================
+SAVE BOOK
+========================= */
+
+setProgress(80);
+
+
+const insertResult =
+await db
+.from("books")
+.insert({
+
+title:
+title,
+
+author:
+author.full_name,
+
+price:
+price,
+
+is_free:
+bookType === "free",
+
+user_id:
+user.id,
+
+category:
+category,
+
+description:
+description,
+
+cover_url:
+coverUrl,
+
+file_url:
+fileUrl,
+
+file_source:
+source
+
+})
+.select()
+.single();
+
+
+if(insertResult.error){
+
+console.error(
+"Database error:",
+insertResult.error
+);
+
+throw new Error(
+"تعذر حفظ الكتاب: " +
+insertResult.error.message
+);
+
+}
+
+
+const book =
+insertResult.data;
+
+
+if(
+!book ||
+!book.id
+){
+
+throw new Error(
+"تم الحفظ ولكن لم يتم الحصول على رقم الكتاب."
+);
+
+}
+
+
+setProgress(100);
+
+
+showMessage(
+"تم نشر الكتاب بنجاح ✅",
+"success"
+);
+
+
+submitButton.textContent =
+"✅ تم نشر الكتاب";
+
+
+/* =========================
+OPEN DETAILS
+========================= */
+
+setTimeout(
+function(){
+
+window.location.href =
+"book-details.html?id=" +
+encodeURIComponent(
+book.id
+);
+
+},
+1000
+);
+
+
+}catch(error){
+
+console.error(
+"Publish error:",
+error
+);
+
+
+showMessage(
+error?.message ||
+"حدث خطأ أثناء نشر الكتاب.",
+"error"
+);
+
+
+submitButton.disabled =
+false;
+
+submitButton.textContent =
+"📚 نشر الكتاب";
+
+progress.style.display =
+"none";
+
+}
+
+}
+
+
+
+/* =====================================================
+FORM
+===================================================== */
+
+form.addEventListener(
+"submit",
+function(event){
+
+event.preventDefault();
+
+publishBook();
+
+}
+);
+
+</script>
+
+</body>
+
+</html>

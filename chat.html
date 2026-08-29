@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>الدردشة | كتابك</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #6c4cff;
+      --primary-dark: #5135d9;
+      --bg: #f7f6fa;
+      --white: #ffffff;
+      --dark: #17151f;
+      --muted: #77727f;
+      --border: #eceaf1;
+    }
+
+    body {
+      font-family: Arial, Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .app {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== HEADER ===== */
+
+    header {
+      height: 72px;
+      flex-shrink: 0;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      width: min(1000px, 100%);
+      margin: auto;
+      padding: 0 18px;
+
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .back {
+      border: 0;
+      background: transparent;
+      font-size: 24px;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    .user-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #eee;
+      border: 2px solid #e5defd;
+    }
+
+    .user-info {
+      flex: 1;
+    }
+
+    .user-name {
+      font-weight: bold;
+      font-size: 17px;
+    }
+
+    .online {
+      color: #159947;
+      font-size: 12px;
+    }
+
+    /* ===== CHAT ===== */
+
+    .chat {
+      width: min(1000px, 100%);
+      margin: auto;
+      flex: 1;
+      width: 100%;
+      max-width: 1000px;
+
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 25px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .empty {
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+      padding: 30px;
+    }
+
+    .message-row {
+      display: flex;
+      width: 100%;
+    }
+
+    .message-row.mine {
+      justify-content: flex-start;
+    }
+
+    .message-row.theirs {
+      justify-content: flex-end;
+    }
+
+    .bubble {
+      max-width: min(75%, 600px);
+      padding: 11px 14px;
+      border-radius: 16px;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .mine .bubble {
+      background: var(--primary);
+      color: white;
+      border-bottom-left-radius: 5px;
+    }
+
+    .theirs .bubble {
+      background: white;
+      border: 1px solid var(--border);
+      border-bottom-right-radius: 5px;
+    }
+
+    .time {
+      display: block;
+      margin-top: 4px;
+      font-size: 10px;
+      opacity: .7;
+      direction: ltr;
+    }
+
+    /* ===== INPUT ===== */
+
+    .composer {
+      padding: 12px 18px 18px;
+      background: var(--bg);
+    }
+
+    .composer-inner {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 7px;
+
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .composer textarea {
+      flex: 1;
+      resize: none;
+      border: 0;
+      outline: 0;
+      padding: 10px;
+      min-height: 42px;
+      max-height: 120px;
+      font-family: inherit;
+      background: transparent;
+    }
+
+    .send {
+      border: 0;
+      background: var(--primary);
+      color: white;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 19px;
+    }
+
+    .send:hover {
+      background: var(--primary-dark);
+    }
+
+    .send:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .error {
+      color: #d93636;
+      text-align: center;
+      padding: 15px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+
+      header {
+        height: 65px;
+      }
+
+      .messages {
+        padding: 18px 12px;
+      }
+
+      .composer {
+        padding: 8px 10px 12px;
+      }
+
+      .bubble {
+        max-width: 85%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header>
+
+    <div class="header-inner">
+
+      <button
+        class="back"
+        onclick="goBack()">
+        →
+      </button>
+
+      <img
+        id="userAvatar"
+        class="user-avatar"
+        src=""
+        alt="صورة المستخدم"
+      >
+
+      <div class="user-info">
+
+        <div
+          id="userName"
+          class="user-name">
+          جاري التحميل...
+        </div>
+
+        <div class="online">
+          🟢 متاح للدردشة
+        </div>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <main class="chat">
+
+    <div
+      id="messages"
+      class="messages">
+
+      <div class="empty">
+        جاري تحميل المحادثة...
+      </div>
+
+    </div>
+
+
+    <div class="composer">
+
+      <div class="composer-inner">
+
+        <textarea
+          id="messageInput"
+          placeholder="اكتب رسالتك..."
+          maxlength="2000"
+        ></textarea>
+
+        <button
+          id="sendButton"
+          class="send"
+          title="إرسال">
+          ➤
+        </button>
+
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+  "https://lzxycymwqqbfxbhxzsua.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_lWK8vtMhmbQYil2j5-mNDQ_ilQfj4KR";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/* =========================
+   المتغيرات
+========================= */
+
+let currentUser = null;
+let otherUserId = null;
+let channel = null;
+
+
+/* =========================
+   صورة افتراضية
+========================= */
+
+const DEFAULT_AVATAR =
+  "https://via.placeholder.com/100?text=%F0%9F%91%A4";
+
+
+/* =========================
+   تشغيل
+========================= */
+
+async function init() {
+
+  const params =
+    new URLSearchParams(
+      window.location.search
+    );
+
+  otherUserId =
+    params.get("user");
+
+
+  if (!otherUserId) {
+
+    alert("لم يتم تحديد المستخدم.");
+
+    goBack();
+
+    return;
+  }
+
+
+  const {
+    data: {
+      user
+    }
+  } = await db.auth.getUser();
+
+
+  if (!user) {
+
+    window.location.href =
+      "login.html";
+
+    return;
+  }
+
+
+  currentUser = user;
+
+
+  /* التأكد من وجود صداقة مقبولة */
+
+  const isFriend =
+    await checkFriendship();
+
+
+  if (!isFriend) {
+
+    document.getElementById("messages")
+      .innerHTML = `
+        <div class="empty">
+          🔒 يمكنك الدردشة مع الأصدقاء المقبولين فقط.
+          <br><br>
+          <button
+            onclick="goBack()"
+            style="
+              border:0;
+              background:#6c4cff;
+              color:white;
+              padding:10px 18px;
+              border-radius:10px;
+              cursor:pointer;
+            ">
+            العودة
+          </button>
+        </div>
+      `;
+
+    document.querySelector(".composer")
+      .style.display = "none";
+
+    return;
+  }
+
+
+  await loadUser();
+
+  await loadMessages();
+
+  subscribeToMessages();
+
+}
+
+
+/* =========================
+   التأكد من الصداقة
+========================= */
+
+async function checkFriendship() {
+
+  const {
+    data,
+    error
+  } = await db
+    .from("friend_requests")
+    .select("id")
+    .eq("status", "accepted")
+    .or(
+      `and(sender_id.eq.${currentUser.id},receiver_id.eq.${otherUserId}),and(sender_id.eq.${otherUserId},receiver_id.eq.${currentUser.id})`
+    )
+    .limit(1);
+
+
+  if (error) {
+
+    console.error(error);
+
+    return false;
+  }
+
+
+  return data && data.length > 0;
+
+}
+
+
+/* =========================
+   تحميل بيانات المستخدم
+========================= */
+
+async function loadUser() {
+
+  const {
+    data,
+    error
+  } = await db
+    .from("profiles")
+    .select("id, full_name, avatar_url")
+    .eq("id", otherUserId)
+    .single();
+
+
+  if (error || !data) {
+
+    console.error(error);
+
+    document.getElementById("userName")
+      .textContent = "مستخدم";
+
+    document.getElementById("userAvatar")
+      .src = DEFAULT_AVATAR;
+
+    return;
+  }
+
+
+  document.getElementById("userName")
+    .textContent =
+      data.full_name || "مستخدم";
+
+
+  document.getElementById("userAvatar")
+    .src =
+      data.avatar_url || DEFAULT_AVATAR;
+
+}
+
+
+/* =========================
+   تحميل الرسائل
+========================= */
+
+async function loadMessages() {
+
+  const container =
+    document.getElementById("messages");
+
+
+  const {
+    data,
+    error
+  } = await db
+    .from("messages")
+    .select("*")
+    .or(
+      `and(sender_id.eq.${currentUser.id},receiver_id.eq.${otherUserId}),and(sender_id.eq.${otherUserId},receiver_id.eq.${currentUser.id})`
+    )
+    .order("created_at", {
+      ascending: true
+    });
+
+
+  if (error) {
+
+    console.error(error);
+
+    container.innerHTML =
+      '<div class="error">حدث خطأ أثناء تحميل الرسائل.</div>';
+
+    return;
+  }
+
+
+  if (!data || data.length === 0) {
+
+    container.innerHTML =
+      '<div class="empty">ابدأ أول رسالة 👋</div>';
+
+    return;
+  }
+
+
+  container.innerHTML =
+    data.map(renderMessage).join("");
+
+
+  scrollToBottom();
+
+}
+
+
+/* =========================
+   عرض رسالة
+========================= */
+
+function renderMessage(message) {
+
+  const mine =
+    message.sender_id === currentUser.id;
+
+
+  const rowClass =
+    mine
+      ? "mine"
+      : "theirs";
+
+
+  const safeText =
+    escapeHtml(message.content);
+
+
+  const time =
+    new Date(message.created_at)
+      .toLocaleTimeString(
+        "ar-EG",
+        {
+          hour: "2-digit",
+          minute: "2-digit"
+        }
+      );
+
+
+  return `
+
+    <div class="message-row ${rowClass}">
+
+      <div class="bubble">
+
+        ${safeText}
+
+        <span class="time">
+          ${time}
+        </span>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* =========================
+   إرسال رسالة
+========================= */
+
+async function sendMessage() {
+
+  const input =
+    document.getElementById("messageInput");
+
+  const button =
+    document.getElementById("sendButton");
+
+
+  const content =
+    input.value.trim();
+
+
+  if (!content) {
+    return;
+  }
+
+
+  button.disabled = true;
+
+
+  const {
+    error
+  } = await db
+    .from("messages")
+    .insert({
+
+      sender_id:
+        currentUser.id,
+
+      receiver_id:
+        otherUserId,
+
+      content:
+        content
+
+    });
+
+
+  button.disabled = false;
+
+
+  if (error) {
+
+    console.error(error);
+
+    alert(
+      "تعذر إرسال الرسالة."
+    );
+
+    return;
+  }
+
+
+  input.value = "";
+
+  input.focus();
+
+}
+
+
+/* =========================
+   Realtime
+========================= */
+
+function subscribeToMessages() {
+
+  channel =
+    db
+      .channel(
+        "chat-" +
+        currentUser.id +
+        "-" +
+        otherUserId
+      )
+
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "messages"
+        },
+
+        payload => {
+
+          const message =
+            payload.new;
+
+
+          const related =
+            (
+              message.sender_id === currentUser.id &&
+              message.receiver_id === otherUserId
+            )
+            ||
+            (
+              message.sender_id === otherUserId &&
+              message.receiver_id === currentUser.id
+            );
+
+
+          if (!related) {
+            return;
+          }
+
+
+          const container =
+            document.getElementById(
+              "messages"
+            );
+
+
+          const empty =
+            container.querySelector(
+              ".empty"
+            );
+
+
+          if (empty) {
+            empty.remove();
+          }
+
+
+          container.insertAdjacentHTML(
+            "beforeend",
+            renderMessage(message)
+          );
+
+
+          scrollToBottom();
+
+        }
+      )
+
+      .subscribe();
+
+}
+
+
+/* =========================
+   التمرير لآخر رسالة
+========================= */
+
+function scrollToBottom() {
+
+  const container =
+    document.getElementById(
+      "messages"
+    );
+
+
+  setTimeout(() => {
+
+    container.scrollTop =
+      container.scrollHeight;
+
+  }, 50);
+
+}
+
+
+/* =========================
+   Enter للإرسال
+========================= */
+
+document
+  .getElementById("messageInput")
+  .addEventListener(
+    "keydown",
+    function(e) {
+
+      if (
+        e.key === "Enter" &&
+        !e.shiftKey
+      ) {
+
+        e.preventDefault();
+
+        sendMessage();
+
+      }
+
+    }
+  );
+
+
+document
+  .getElementById("sendButton")
+  .addEventListener(
+    "click",
+    sendMessage
+  );
+
+
+/* =========================
+   رجوع
+========================= */
+
+function goBack() {
+
+  window.location.href =
+    "friends.html";
+
+}
+
+
+/* =========================
+   حماية النص
+========================= */
+
+function escapeHtml(text) {
+
+  const div =
+    document.createElement("div");
+
+  div.textContent = text;
+
+  return div.innerHTML;
+
+}
+
+
+/* =========================
+   تشغيل الصفحة
+========================= */
+
+init();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>غرفة الأدمن | كتابك</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+:root{
+--primary:#635bff;
+--primary-dark:#4b44d6;
+--secondary:#8b5cf6;
+--dark:#171522;
+--text:#252331;
+--muted:#777383;
+--bg:#f5f4fa;
+--white:#fff;
+--border:#e8e6ef;
+--success:#16a05d;
+--danger:#dc3545;
+--warning:#b7791f;
+}
+
+body{
+font-family:Arial,Tahoma,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.7;
+}
+
+.container{
+width:min(1200px,calc(100% - 24px));
+margin:20px auto;
+}
+
+.hidden{
+display:none!important;
+}
+
+.card{
+background:#fff;
+border:1px solid var(--border);
+border-radius:20px;
+padding:22px;
+margin-bottom:18px;
+box-shadow:0 8px 25px rgba(40,30,80,.06);
+}
+
+.top{
+background:
+linear-gradient(
+135deg,
+#171522,
+#635bff,
+#8b5cf6
+);
+color:#fff;
+padding:28px;
+border-radius:22px;
+margin-bottom:20px;
+}
+
+.top h1{
+font-size:30px;
+margin-bottom:5px;
+}
+
+.top p{
+opacity:.85;
+}
+
+.login-card{
+max-width:500px;
+margin:70px auto;
+}
+
+.form-group{
+margin-bottom:14px;
+}
+
+label{
+display:block;
+font-weight:bold;
+margin-bottom:6px;
+}
+
+input,
+select,
+textarea{
+width:100%;
+padding:12px;
+border:1px solid #ddd9e8;
+border-radius:10px;
+outline:none;
+font:inherit;
+background:#fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+border-color:var(--primary);
+}
+
+button{
+font:inherit;
+border:0;
+cursor:pointer;
+border-radius:10px;
+padding:11px 15px;
+}
+
+button:disabled{
+opacity:.6;
+cursor:not-allowed;
+}
+
+.primary{
+background:var(--primary);
+color:#fff;
+}
+
+.primary:hover{
+background:var(--primary-dark);
+}
+
+.secondary{
+background:#eeeafc;
+color:var(--primary);
+}
+
+.success{
+background:#dff7e9;
+color:#08783f;
+}
+
+.danger{
+background:#ffe3e3;
+color:#b42318;
+}
+
+.logout{
+background:#ffe3e3;
+color:#b42318;
+}
+
+.message{
+padding:12px;
+border-radius:10px;
+margin-top:12px;
+font-weight:bold;
+}
+
+.success-message{
+background:#dff7e9;
+color:#08783f;
+}
+
+.error-message{
+background:#ffe3e3;
+color:#b42318;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:14px;
+margin-bottom:18px;
+}
+
+.stat{
+background:#fff;
+border:1px solid var(--border);
+border-radius:16px;
+padding:18px;
+}
+
+.stat strong{
+display:block;
+font-size:28px;
+color:var(--primary);
+}
+
+.stat span{
+color:var(--muted);
+font-size:13px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+.item{
+border:1px solid var(--border);
+border-radius:14px;
+padding:15px;
+margin-bottom:10px;
+background:#faf9fd;
+}
+
+.item-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+margin-bottom:8px;
+}
+
+.item-title{
+font-weight:bold;
+font-size:17px;
+}
+
+.item-info{
+color:var(--muted);
+font-size:13px;
+}
+
+.actions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-top:12px;
+}
+
+.badge{
+display:inline-block;
+padding:4px 9px;
+border-radius:20px;
+font-size:12px;
+font-weight:bold;
+}
+
+.badge-approved{
+background:#dff7e9;
+color:#08783f;
+}
+
+.badge-pending{
+background:#fff1c7;
+color:#7b5a00;
+}
+
+.badge-admin{
+background:#e8e5ff;
+color:#4b44d6;
+}
+
+.empty{
+text-align:center;
+padding:20px;
+color:var(--muted);
+}
+
+.search{
+margin-bottom:12px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.full{
+grid-column:1/-1;
+}
+
+hr{
+border:0;
+border-top:1px solid var(--border);
+margin:20px 0;
+}
+
+.small{
+font-size:12px;
+color:var(--muted);
+}
+
+@media(max-width:900px){
+
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+.container{
+width:calc(100% - 14px);
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+.full{
+grid-column:auto;
+}
+
+.stats{
+grid-template-columns:1fr 1fr;
+}
+
+.actions button{
+width:100%;
+}
+
+.top h1{
+font-size:24px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ================= LOGIN ================= -->
+
+<div id="loginScreen">
+
+<div class="card login-card">
+
+<h1>🔐 دخول الأدمن</h1>
+
+<p style="color:#777383;margin-bottom:20px">
+هذه الصفحة مخصصة لإدارة منصة كتابك.
+</p>
+
+<div class="form-group">
+
+<label>
+البريد الإلكتروني
+</label>
+
+<input
+id="adminEmail"
+type="email"
+placeholder="البريد الإلكتروني">
+
+</div>
+
+<div class="form-group">
+
+<label>
+كلمة المرور
+</label>
+
+<input
+id="adminPassword"
+type="password"
+placeholder="كلمة المرور">
+
+</div>
+
+<button
+id="loginButton"
+class="primary"
+style="width:100%">
+
+🔐 تسجيل الدخول
+
+</button>
+
+<div
+id="loginMessage"
+class="message hidden">
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= ADMIN ================= -->
+
+<div
+id="adminScreen"
+class="hidden">
+
+<div class="top">
+
+<h1>
+👑 غرفة الأدمن
+</h1>
+
+<p>
+مرحبًا بك في لوحة إدارة منصة كتابك.
+</p>
+
+<div
+style="margin-top:15px;display:flex;gap:8px;flex-wrap:wrap">
+
+<button
+id="refreshButton"
+class="secondary">
+
+🔄 تحديث البيانات
+
+</button>
+
+<button
+id="logoutButton"
+class="logout">
+
+🚪 تسجيل الخروج
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================= STATS ================= -->
+
+<div class="stats">
+
+<div class="stat">
+
+<strong id="booksCount">
+0
+</strong>
+
+<span>
+📚 الكتب
+</span>
+
+</div>
+
+<div class="stat">
+
+<strong id="authorsCount">
+0
+</strong>
+
+<span>
+✍️ المؤلفون
+</span>
+
+</div>
+
+<div class="stat">
+
+<strong id="pendingCount">
+0
+</strong>
+
+<span>
+⏳ طلبات المؤلفين
+</span>
+
+</div>
+
+<div class="stat">
+
+<strong id="usersCount">
+0
+</strong>
+
+<span>
+👥 المستخدمون
+</span>
+
+</div>
+
+<div class="stat">
+
+<strong id="adminsCount">
+0
+</strong>
+
+<span>
+👑 الأدمن
+</span>
+
+</div>
+
+</div>
+
+
+<!-- ================= CREATE ADMIN ================= -->
+
+<div class="card">
+
+<h2>
+👑 إضافة أدمن جديد
+</h2>
+
+<p class="small">
+الأدمن الكبير فقط يستطيع إنشاء حسابات أدمن جديدة.
+</p>
+
+<br>
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>
+اسم الأدمن *
+</label>
+
+<input
+id="newAdminName"
+placeholder="مثال: أحمد محمد">
+
+</div>
+
+<div class="form-group">
+
+<label>
+البريد الإلكتروني *
+</label>
+
+<input
+id="newAdminEmail"
+type="email"
+placeholder="admin@example.com">
+
+</div>
+
+<div class="form-group">
+
+<label>
+كلمة المرور *
+</label>
+
+<input
+id="newAdminPassword"
+type="password"
+placeholder="8 أحرف على الأقل">
+
+</div>
+
+<div class="form-group">
+
+<label>
+العمر
+</label>
+
+<input
+id="newAdminAge"
+type="number"
+min="1"
+max="120"
+placeholder="العمر">
+
+</div>
+
+<div class="form-group">
+
+<label>
+المجال
+</label>
+
+<select id="newAdminField">
+
+<option value="">
+اختر المجال
+</option>
+
+<option value="التعليم">
+🎓 التعليم
+</option>
+
+<option value="التقنية">
+💻 التقنية
+</option>
+
+<option value="الروايات">
+📖 الروايات
+</option>
+
+<option value="العلوم">
+🔬 العلوم
+</option>
+
+<option value="الثقافة">
+🌍 الثقافة
+</option>
+
+<option value="التاريخ">
+🏛️ التاريخ
+</option>
+
+<option value="الشعر">
+✒️ الشعر
+</option>
+
+<option value="الأطفال">
+🧸 الأطفال
+</option>
+
+<option value="أخرى">
+📚 أخرى
+</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>
+رقم الهاتف
+</label>
+
+<input
+id="newAdminPhone"
+type="tel"
+placeholder="رقم الهاتف">
+
+</div>
+
+<div class="full">
+
+<button
+id="createAdminButton"
+class="primary"
+style="width:100%">
+
+➕ إنشاء حساب الأدمن
+
+</button>
+
+</div>
+
+</div>
+
+<div
+id="adminMessage"
+class="message hidden">
+</div>
+
+</div>
+
+
+<!-- ================= ADMINS ================= -->
+
+<div class="card">
+
+<h2>
+👑 الأدمن الموجودون
+</h2>
+
+<input
+id="adminSearch"
+class="search"
+placeholder="🔎 البحث عن أدمن...">
+
+<div id="adminsList">
+
+<div class="empty">
+جاري التحميل...
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= AUTHORS ================= -->
+
+<div class="card">
+
+<h2>
+✍️ إدارة المؤلفين
+</h2>
+
+<input
+id="authorSearch"
+class="search"
+placeholder="🔎 البحث عن مؤلف...">
+
+<div id="authorsList">
+
+<div class="empty">
+جاري التحميل...
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= BOOK + USERS ================= -->
+
+<div class="grid">
+
+
+<div class="card">
+
+<h2>
+📚 إضافة كتاب
+</h2>
+
+<div class="form-group">
+
+<label>
+عنوان الكتاب *
+</label>
+
+<input
+id="bookTitle"
+placeholder="عنوان الكتاب">
+
+</div>
+
+<div class="form-group">
+
+<label>
+اسم المؤلف *
+</label>
+
+<input
+id="bookAuthor"
+placeholder="اسم المؤلف">
+
+</div>
+
+<div class="form-group">
+
+<label>
+التصنيف *
+</label>
+
+<select id="bookCategory">
+
+<option value="">
+اختر التصنيف
+</option>
+
+<option value="روايات">📖 روايات</option>
+<option value="رعب">👻 رعب</option>
+<option value="خيال">🪄 خيال</option>
+<option value="تطوير الذات">🧠 تطوير الذات</option>
+<option value="التقنية">💻 التقنية</option>
+<option value="التعليم">🎓 التعليم</option>
+<option value="ثقافة">🌍 ثقافة</option>
+<option value="تاريخ">🏛️ تاريخ</option>
+<option value="علوم">🔬 علوم</option>
+<option value="دين">🕌 دين</option>
+<option value="شعر">✒️ شعر</option>
+<option value="أطفال">🧸 أطفال</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>
+رابط الكتاب
+</label>
+
+<input
+id="bookUrl"
+type="url"
+placeholder="رابط الكتاب">
+
+</div>
+
+<div class="form-group">
+
+<label>
+الوصف
+</label>
+
+<textarea
+id="bookDescription"
+placeholder="وصف الكتاب"></textarea>
+
+</div>
+
+<div class="form-group">
+
+<label>
+السعر
+</label>
+
+<input
+id="bookPrice"
+type="number"
+min="0"
+step="0.01"
+value="0">
+
+</div>
+
+<div class="form-group">
+
+<label>
+
+<input
+id="bookFree"
+type="checkbox"
+checked
+style="width:auto">
+
+ مجاني
+
+</label>
+
+</div>
+
+<button
+id="addBookButton"
+class="primary"
+style="width:100%">
+
+➕ نشر الكتاب
+
+</button>
+
+<div
+id="bookMessage"
+class="message hidden">
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+👥 المستخدمون
+</h2>
+
+<input
+id="userSearch"
+class="search"
+placeholder="🔎 البحث عن مستخدم...">
+
+<div id="usersList">
+
+<div class="empty">
+جاري التحميل...
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= BOOKS ================= -->
+
+<div class="card">
+
+<h2>
+📚 جميع الكتب
+</h2>
+
+<input
+id="bookSearch"
+class="search"
+placeholder="🔎 البحث عن كتاب...">
+
+<div id="booksList">
+
+<div class="empty">
+جاري التحميل...
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+"https://lzxycymwqqbfxbhxzsua.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_lWK8vtMhmbQYil2j5-mNDQ_ilQfj4KR";
+
+const db =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/* =========================================
+   SUPREME ADMIN
+========================================= */
+
+const SUPER_ADMIN_EMAIL =
+"adminosman@gmail.com";
+
+
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const loginScreen =
+document.getElementById("loginScreen");
+
+const adminScreen =
+document.getElementById("adminScreen");
+
+const loginMessage =
+document.getElementById("loginMessage");
+
+const adminMessage =
+document.getElementById("adminMessage");
+
+const bookMessage =
+document.getElementById("bookMessage");
+
+let allAdmins = [];
+let allAuthors = [];
+let allBooks = [];
+let allUsers = [];
+
+
+/* =========================================
+   HELPERS
+========================================= */
+
+function escapeHtml(text){
+
+const div =
+document.createElement("div");
+
+div.textContent =
+String(text ?? "");
+
+return div.innerHTML;
+
+}
+
+
+function showMessage(
+element,
+text,
+success=false
+){
+
+element.className =
+"message " +
+(
+success
+?
+"success-message"
+:
+"error-message"
+);
+
+element.textContent =
+text;
+
+element.classList.remove(
+"hidden"
+);
+
+}
+
+
+function hideMessage(element){
+
+element.classList.add("hidden");
+
+}
+
+
+/* =========================================
+   LOGIN
+========================================= */
+
+async function login(){
+
+const email =
+document
+.getElementById("adminEmail")
+.value
+.trim()
+.toLowerCase();
+
+const password =
+document
+.getElementById("adminPassword")
+.value;
+
+
+if(!email || !password){
+
+showMessage(
+loginMessage,
+"اكتب البريد الإلكتروني وكلمة المرور."
+);
+
+return;
+
+}
+
+
+if(email !== SUPER_ADMIN_EMAIL){
+
+showMessage(
+loginMessage,
+"هذا الحساب ليس حساب الأدمن الكبير."
+);
+
+return;
+
+}
+
+
+const {
+data,
+error
+} =
+await db.auth.signInWithPassword({
+email,
+password
+});
+
+
+if(error){
+
+showMessage(
+loginMessage,
+"فشل تسجيل الدخول: " +
+error.message
+);
+
+return;
+
+}
+
+
+if(!data.user){
+
+showMessage(
+loginMessage,
+"تعذر تسجيل الدخول."
+);
+
+return;
+
+}
+
+
+openAdmin();
+
+}
+
+
+/* =========================================
+   SESSION
+========================================= */
+
+async function checkSession(){
+
+const {
+data:{
+session
+}
+} =
+await db.auth.getSession();
+
+
+if(!session){
+
+showLogin();
+
+return;
+
+}
+
+
+const email =
+(
+session.user.email || ""
+)
+.toLowerCase();
+
+
+if(email !== SUPER_ADMIN_EMAIL){
+
+await db.auth.signOut();
+
+showLogin();
+
+return;
+
+}
+
+
+openAdmin();
+
+}
+
+
+function showLogin(){
+
+loginScreen
+.classList
+.remove("hidden");
+
+adminScreen
+.classList
+.add("hidden");
+
+}
+
+
+function openAdmin(){
+
+loginScreen
+.classList
+.add("hidden");
+
+adminScreen
+.classList
+.remove("hidden");
+
+loadEverything();
+
+}
+
+
+/* =========================================
+   CREATE ADMIN
+========================================= */
+
+async function createAdmin(){
+
+const button =
+document.getElementById(
+"createAdminButton"
+);
+
+try{
+
+button.disabled = true;
+
+button.textContent =
+"جاري إنشاء الأدمن...";
+
+hideMessage(adminMessage);
+
+
+const {
+data:{
+session
+}
+} =
+await db.auth.getSession();
+
+
+if(!session){
+
+throw new Error(
+"يجب تسجيل الدخول أولًا."
+);
+
+}
+
+
+const name =
+document
+.getElementById("newAdminName")
+.value
+.trim();
+
+const email =
+document
+.getElementById("newAdminEmail")
+.value
+.trim()
+.toLowerCase();
+
+const password =
+document
+.getElementById("newAdminPassword")
+.value;
+
+const ageValue =
+document
+.getElementById("newAdminAge")
+.value;
+
+const field =
+document
+.getElementById("newAdminField")
+.value;
+
+const phone =
+document
+.getElementById("newAdminPhone")
+.value
+.trim();
+
+
+if(!name){
+
+throw new Error(
+"اكتب اسم الأدمن."
+);
+
+}
+
+if(!email){
+
+throw new Error(
+"اكتب البريد الإلكتروني."
+);
+
+}
+
+if(!password){
+
+throw new Error(
+"اكتب كلمة المرور."
+);
+
+}
+
+if(password.length < 8){
+
+throw new Error(
+"كلمة المرور يجب أن تكون 8 أحرف على الأقل."
+);
+
+}
+
+
+const age =
+ageValue
+?
+Number(ageValue)
+:
+null;
+
+
+const response =
+await fetch(
+SUPABASE_URL +
+"/functions/v1/create-admin",
+{
+method:"POST",
+
+headers:{
+"Content-Type":
+"application/json",
+
+"Authorization":
+"Bearer " +
+session.access_token,
+
+"apikey":
+SUPABASE_PUBLISHABLE_KEY
+},
+
+body:JSON.stringify({
+
+email:email,
+
+full_name:name,
+
+age:age,
+
+field:field,
+
+phone:phone,
+
+password:password
+
+})
+
+});
+
+
+const result =
+await response.json();
+
+
+if(!response.ok || !result.success){
+
+throw new Error(
+  `HTTP ${response.status}: ${JSON.stringify(result)}`
+);
+
+}
+
+
+showMessage(
+adminMessage,
+"✅ تم إنشاء حساب الأدمن بنجاح.",
+true
+);
+
+
+/* تنظيف */
+
+document
+.getElementById("newAdminName")
+.value="";
+
+document
+.getElementById("newAdminEmail")
+.value="";
+
+document
+.getElementById("newAdminPassword")
+.value="";
+
+document
+.getElementById("newAdminAge")
+.value="";
+
+document
+.getElementById("newAdminField")
+.value="";
+
+document
+.getElementById("newAdminPhone")
+.value="";
+
+
+await loadAdmins();
+
+await loadStats();
+
+
+}catch(error){
+
+console.error(
+"CREATE ADMIN ERROR:",
+error
+);
+
+showMessage(
+adminMessage,
+error.message ||
+"حدث خطأ أثناء إنشاء الأدمن."
+);
+
+}finally{
+
+button.disabled=false;
+
+button.textContent =
+"➕ إنشاء حساب الأدمن";
+
+}
+
+}
+
+
+/* =========================================
+   LOAD ADMINS
+========================================= */
+
+async function loadAdmins(){
+
+const list =
+document.getElementById(
+"adminsList"
+);
+
+list.innerHTML =
+`
+<div class="empty">
+جاري تحميل الأدمن...
+</div>
+`;
+
+
+const {
+data,
+error
+} =
+await db
+.from("admins")
+.select("*")
+.order(
+"created_at",
+{
+ascending:false
+}
+);
+
+
+if(error){
+
+list.innerHTML =
+`
+<div class="empty">
+❌ تعذر تحميل الأدمن.
+<br>
+${escapeHtml(error.message)}
+</div>
+`;
+
+return;
+
+}
+
+
+allAdmins =
+data || [];
+
+renderAdmins();
+
+}
+
+
+/* =========================================
+   RENDER ADMINS
+========================================= */
+
+function renderAdmins(){
+
+const list =
+document.getElementById(
+"adminsList"
+);
+
+const search =
+document
+.getElementById("adminSearch")
+.value
+.trim()
+.toLowerCase();
+
+
+const filtered =
+allAdmins.filter(admin=>{
+
+const text =
+(
+(admin.full_name || "") +
+" " +
+(admin.email || "") +
+" " +
+(admin.field || "")
+)
+.toLowerCase();
+
+return text.includes(search);
+
+});
+
+
+if(!filtered.length){
+
+list.innerHTML =
+`
+<div class="empty">
+لا يوجد أدمن آخرون.
+</div>
+`;
+
+return;
+
+}
+
+
+list.innerHTML =
+filtered.map(admin=>{
+
+return `
+
+<div class="item">
+
+<div class="item-head">
+
+<div>
+
+<div class="item-title">
+
+👑
+${escapeHtml(
+admin.full_name
+)}
+
+</div>
+
+<div class="item-info">
+
+${escapeHtml(
+admin.email
+)}
+
+</div>
+
+</div>
+
+<span class="badge badge-admin">
+ADMIN
+</span>
+
+</div>
+
+<div class="item-info">
+
+🎂 العمر:
+${escapeHtml(
+admin.age || "غير محدد"
+)}
+
+<br>
+
+🎓 المجال:
+${escapeHtml(
+admin.field || "غير محدد"
+)}
+
+<br>
+
+📱 الهاتف:
+${escapeHtml(
+admin.phone || "غير مسجل"
+)}
+
+<br>
+
+📚 نشر الكتب:
+${
+admin.can_publish_books
+?
+"مسموح"
+:
+"غير مسموح"
+}
+
+</div>
+
+<div class="actions">
+
+<button
+class="danger"
+onclick="deleteAdmin('${admin.id}')">
+
+🗑️ حذف الأدمن
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+/* =========================================
+   DELETE ADMIN
+========================================= */
+
+async function deleteAdmin(id){
+
+if(!confirm(
+"⚠️ هل أنت متأكد من حذف حساب الأدمن؟"
+)){
+
+return;
+
+}
+
+
+try{
+
+const {
+data:{
+session
+}
+} =
+await db.auth.getSession();
+
+
+if(!session){
+
+throw new Error(
+"يجب تسجيل الدخول."
+);
+
+}
+
+
+const response =
+await fetch(
+SUPABASE_URL +
+"/functions/v1/delete-admin",
+{
+method:"POST",
+
+headers:{
+"Content-Type":
+"application/json",
+
+"Authorization":
+"Bearer " +
+session.access_token,
+
+"apikey":
+SUPABASE_PUBLISHABLE_KEY
+},
+
+body:JSON.stringify({
+admin_id:id
+})
+
+});
+
+
+const result =
+await response.json();
+
+
+if(!response.ok || !result.success){
+
+throw new Error(
+result.error ||
+"تعذر حذف الأدمن."
+);
+
+}
+
+
+alert(
+"✅ تم حذف الأدمن."
+);
+
+
+await loadAdmins();
+
+await loadStats();
+
+
+}catch(error){
+
+console.error(error);
+
+alert(
+"❌ " +
+error.message
+);
+
+}
+
+}
+
+
+/* =========================================
+   AUTHORS
+========================================= */
+
+async function loadAuthors(){
+
+const list =
+document.getElementById(
+"authorsList"
+);
+
+list.innerHTML =
+`
+<div class="empty">
+جاري تحميل المؤلفين...
+</div>
+`;
+
+
+const {
+data,
+error
+} =
+await db
+.from("authors")
+.select("*")
+.order(
+"created_at",
+{
+ascending:false
+}
+);
+
+
+if(error){
+
+list.innerHTML =
+`
+<div class="empty">
+❌ تعذر تحميل المؤلفين.
+<br>
+${escapeHtml(error.message)}
+</div>
+`;
+
+return;
+
+}
+
+
+allAuthors =
+data || [];
+
+renderAuthors();
+
+}
+
+
+function renderAuthors(){
+
+const list =
+document.getElementById(
+"authorsList"
+);
+
+const search =
+document
+.getElementById("authorSearch")
+.value
+.trim()
+.toLowerCase();
+
+
+const filtered =
+allAuthors.filter(author=>{
+
+return (
+author.full_name ||
+""
+)
+.toLowerCase()
+.includes(search);
+
+});
+
+
+if(!filtered.length){
+
+list.innerHTML =
+`
+<div class="empty">
+لا توجد نتائج.
+</div>
+`;
+
+return;
+
+}
+
+
+list.innerHTML =
+filtered.map(author=>{
+
+const approved =
+author.approved === true ||
+author.status === "approved";
+
+
+return `
+
+<div class="item">
+
+<div class="item-head">
+
+<div>
+
+<div class="item-title">
+
+✍️
+${escapeHtml(
+author.full_name ||
+"مؤلف"
+)}
+
+</div>
+
+<div class="item-info">
+
+${escapeHtml(
+author.category ||
+"غير محدد"
+)}
+—
+${escapeHtml(
+author.country ||
+"غير محدد"
+)}
+
+</div>
+
+</div>
+
+<span class="badge ${
+approved
+?
+"badge-approved"
+:
+"badge-pending"
+}">
+
+${
+approved
+?
+"مقبول"
+:
+"قيد المراجعة"
+}
+
+</span>
+
+</div>
+
+<div class="item-info">
+
+📱 الهاتف:
+${escapeHtml(
+author.phone ||
+"غير مسجل"
+)}
+
+<br>
+
+🎂 سنة الميلاد:
+${escapeHtml(
+author.birth_year ||
+"غير محددة"
+)}
+
+<br>
+
+🔑 كود المؤلف:
+${escapeHtml(
+author.author_code ||
+"غير موجود"
+)}
+
+</div>
+
+<div class="actions">
+
+${
+approved
+?
+`
+<button
+class="secondary"
+onclick="unapproveAuthor('${author.id}')">
+
+↩️ إلغاء الموافقة
+
+</button>
+`
+:
+`
+<button
+class="success"
+onclick="approveAuthor('${author.id}')">
+
+✅ قبول المؤلف
+
+</button>
+`
+}
+
+<button
+class="danger"
+onclick="deleteAuthor('${author.id}')">
+
+🗑️ حذف المؤلف
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+async function approveAuthor(id){
+
+if(!confirm(
+"هل تريد قبول هذا المؤلف؟"
+)) return;
+
+
+const {
+error
+} =
+await db
+.from("authors")
+.update({
+
+approved:true,
+
+status:"approved"
+
+})
+.eq("id",id);
+
+
+if(error){
+
+alert(
+"❌ " +
+error.message
+);
+
+return;
+
+}
+
+
+await loadAuthors();
+
+await loadStats();
+
+}
+
+
+async function unapproveAuthor(id){
+
+if(!confirm(
+"هل تريد إلغاء موافقة هذا المؤلف؟"
+)) return;
+
+
+const {
+error
+} =
+await db
+.from("authors")
+.update({
+
+approved:false,
+
+status:"pending"
+
+})
+.eq("id",id);
+
+
+if(error){
+
+alert(
+"❌ " +
+error.message
+);
+
+return;
+
+}
+
+
+await loadAuthors();
+
+await loadStats();
+
+}
+
+
+async function deleteAuthor(id){
+
+if(!confirm(
+"⚠️ حذف المؤلف نهائيًا؟"
+)) return;
+
+
+const {
+error
+} =
+await db
+.from("authors")
+.delete()
+.eq("id",id);
+
+
+if(error){
+
+alert(
+"❌ " +
+error.message
+);
+
+return;
+
+}
+
+
+await loadAuthors();
+
+await loadStats();
+
+}
+
+
+/* =========================================
+   BOOKS
+========================================= */
+
+async function addBook(){
+
+const button =
+document.getElementById(
+"addBookButton"
+);
+
+try{
+
+button.disabled=true;
+
+button.textContent =
+"جاري نشر الكتاب...";
+
+hideMessage(bookMessage);
+
+
+const {
+data:{
+user
+}
+} =
+await db.auth.getUser();
+
+
+if(!user){
+
+throw new Error(
+"يجب تسجيل الدخول."
+);
+
+}
+
+
+const title =
+document
+.getElementById("bookTitle")
+.value
+.trim();
+
+const author =
+document
+.getElementById("bookAuthor")
+.value
+.trim();
+
+const category =
+document
+.getElementById("bookCategory")
+.value;
+
+const url =
+document
+.getElementById("bookUrl")
+.value
+.trim();
+
+const description =
+document
+.getElementById("bookDescription")
+.value
+.trim();
+
+const isFree =
+document
+.getElementById("bookFree")
+.checked;
+
+const price =
+isFree
+?
+0
+:
+Number(
+document
+.getElementById("bookPrice")
+.value || 0
+);
+
+
+if(!title){
+
+throw new Error(
+"اكتب عنوان الكتاب."
+);
+
+}
+
+if(!author){
+
+throw new Error(
+"اكتب اسم المؤلف."
+);
+
+}
+
+if(!category){
+
+throw new Error(
+"اختر التصنيف."
+);
+
+}
+
+if(!url){
+
+throw new Error(
+"ضع رابط الكتاب."
+);
+
+}
+
+if(!isFree && price<=0){
+
+throw new Error(
+"اكتب سعرًا صحيحًا."
+);
+
+}
+
+
+const {
+error
+} =
+await db
+.from("books")
+.insert({
+
+user_id:user.id,
+
+title:title,
+
+author:author,
+
+category:category,
+
+description:description,
+
+url:url,
+
+price:price,
+
+is_free:isFree
+
+});
+
+
+if(error){
+
+throw new Error(
+error.message
+);
+
+}
+
+
+showMessage(
+bookMessage,
+"✅ تم نشر الكتاب بنجاح.",
+true
+);
+
+
+document
+.getElementById("bookTitle")
+.value="";
+
+document
+.getElementById("bookAuthor")
+.value="";
+
+document
+.getElementById("bookCategory")
+.value="";
+
+document
+.getElementById("bookUrl")
+.value="";
+
+document
+.getElementById("bookDescription")
+.value="";
+
+document
+.getElementById("bookPrice")
+.value="0";
+
+document
+.getElementById("bookFree")
+.checked=true;
+
+
+await loadBooks();
+
+await loadStats();
+
+
+}catch(error){
+
+console.error(error);
+
+showMessage(
+bookMessage,
+error.message ||
+"حدث خطأ أثناء نشر الكتاب."
+);
+
+}finally{
+
+button.disabled=false;
+
+button.textContent =
+"➕ نشر الكتاب";
+
+}
+
+}
+
+
+/* =========================================
+   LOAD BOOKS
+========================================= */
+
+async function loadBooks(){
+
+const list =
+document.getElementById(
+"booksList"
+);
+
+list.innerHTML =
+`
+<div class="empty">
+جاري تحميل الكتب...
+</div>
+`;
+
+
+const {
+data,
+error
+} =
+await db
+.from("books")
+.select("*")
+.order(
+"created_at",
+{
+ascending:false
+}
+);
+
+
+if(error){
+
+list.innerHTML =
+`
+<div class="empty">
+❌ تعذر تحميل الكتب.
+<br>
+${escapeHtml(error.message)}
+</div>
+`;
+
+return;
+
+}
+
+
+allBooks =
+data || [];
+
+renderBooks();
+
+}
+
+
+function renderBooks(){
+
+const list =
+document.getElementById(
+"booksList"
+);
+
+const search =
+document
+.getElementById("bookSearch")
+.value
+.trim()
+.toLowerCase();
+
+
+const filtered =
+allBooks.filter(book=>{
+
+const text =
+(
+(book.title || "") +
+" " +
+(book.author || "") +
+" " +
+(book.category || "")
+)
+.toLowerCase();
+
+return text.includes(search);
+
+});
+
+
+if(!filtered.length){
+
+list.innerHTML =
+`
+<div class="empty">
+لا توجد كتب.
+</div>
+`;
+
+return;
+
+}
+
+
+list.innerHTML =
+filtered.map(book=>{
+
+return `
+
+<div class="item">
+
+<div class="item-head">
+
+<div>
+
+<div class="item-title">
+
+📖
+${escapeHtml(
+book.title ||
+"كتاب"
+)}
+
+</div>
+
+<div class="item-info">
+
+المؤلف:
+${escapeHtml(
+book.author ||
+"غير معروف"
+)}
+
+<br>
+
+التصنيف:
+${escapeHtml(
+book.category ||
+"غير محدد"
+)}
+
+</div>
+
+</div>
+
+<span class="badge ${
+book.is_free
+?
+"badge-approved"
+:
+"badge-pending"
+}">
+
+${
+book.is_free
+?
+"مجاني"
+:
+(
+book.price || 0
+) +
+" ج.م"
+}
+
+</span>
+
+</div>
+
+<div class="actions">
+
+${
+book.url
+?
+`
+<button
+class="secondary"
+onclick="window.open('${encodeURIComponent(book.url)}','_blank')">
+
+📖 فتح الكتاب
+
+</button>
+`
+:
+""
+}
+
+<button
+class="danger"
+onclick="deleteBook('${book.id}')">
+
+🗑️ حذف الكتاب
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+async function deleteBook(id){
+
+if(!confirm(
+"⚠️ حذف الكتاب نهائيًا؟"
+)) return;
+
+
+const {
+error
+} =
+await db
+.from("books")
+.delete()
+.eq("id",id);
+
+
+if(error){
+
+alert(
+"❌ " +
+error.message
+);
+
+return;
+
+}
+
+
+await loadBooks();
+
+await loadStats();
+
+}
+
+
+/* =========================================
+   USERS
+========================================= */
+
+async function loadUsers(){
+
+const list =
+document.getElementById(
+"usersList"
+);
+
+list.innerHTML =
+`
+<div class="empty">
+جاري تحميل المستخدمين...
+</div>
+`;
+
+
+const {
+data,
+error
+} =
+await db
+.from("profiles")
+.select("*")
+.order(
+"created_at",
+{
+ascending:false
+}
+);
+
+
+if(error){
+
+list.innerHTML =
+`
+<div class="empty">
+❌ تعذر تحميل المستخدمين.
+<br>
+${escapeHtml(error.message)}
+</div>
+`;
+
+return;
+
+}
+
+
+allUsers =
+data || [];
+
+renderUsers();
+
+}
+
+
+function renderUsers(){
+
+const list =
+document.getElementById(
+"usersList"
+);
+
+const search =
+document
+.getElementById("userSearch")
+.value
+.trim()
+.toLowerCase();
+
+
+const filtered =
+allUsers.filter(user=>{
+
+const text =
+(
+(user.full_name || "") +
+" " +
+(user.email || "")
+)
+.toLowerCase();
+
+return text.includes(search);
+
+});
+
+
+if(!filtered.length){
+
+list.innerHTML =
+`
+<div class="empty">
+لا توجد نتائج.
+</div>
+`;
+
+return;
+
+}
+
+
+list.innerHTML =
+filtered.map(user=>{
+
+return `
+
+<div class="item">
+
+<div class="item-title">
+
+👤
+${escapeHtml(
+user.full_name ||
+"مستخدم"
+)}
+
+</div>
+
+<div class="item-info">
+
+📧
+${escapeHtml(
+user.email ||
+"البريد غير مسجل"
+)}
+
+<br>
+
+🎭 الدور:
+${escapeHtml(
+user.role ||
+"user"
+)}
+
+<br>
+
+🆔:
+${escapeHtml(
+user.id ||
+""
+)}
+
+</div>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+/* =========================================
+   STATS
+========================================= */
+
+async function loadStats(){
+
+const [
+books,
+authors,
+pending,
+users,
+admins
+] =
+await Promise.all([
+
+db
+.from("books")
+.select("id",{
+count:"exact",
+head:true
+}),
+
+db
+.from("authors")
+.select("id",{
+count:"exact",
+head:true
+}),
+
+db
+.from("authors")
+.select("id",{
+count:"exact",
+head:true
+})
+.eq(
+"approved",
+false
+),
+
+db
+.from("profiles")
+.select("id",{
+count:"exact",
+head:true
+}),
+
+db
+.from("admins")
+.select("id",{
+count:"exact",
+head:true
+})
+
+]);
+
+
+document
+.getElementById("booksCount")
+.textContent =
+books.count ?? 0;
+
+document
+.getElementById("authorsCount")
+.textContent =
+authors.count ?? 0;
+
+document
+.getElementById("pendingCount")
+.textContent =
+pending.count ?? 0;
+
+document
+.getElementById("usersCount")
+.textContent =
+users.count ?? 0;
+
+document
+.getElementById("adminsCount")
+.textContent =
+admins.count ?? 0;
+
+}
+
+
+/* =========================================
+   LOAD EVERYTHING
+========================================= */
+
+async function loadEverything(){
+
+await Promise.all([
+loadAdmins(),
+loadAuthors(),
+loadBooks(),
+loadUsers(),
+loadStats()
+]);
+
+}
+
+
+/* =========================================
+   EVENTS
+========================================= */
+
+document
+.getElementById("loginButton")
+.onclick =
+login;
+
+document
+.getElementById("createAdminButton")
+.onclick =
+createAdmin;
+
+document
+.getElementById("addBookButton")
+.onclick =
+addBook;
+
+document
+.getElementById("refreshButton")
+.onclick =
+loadEverything;
+
+document
+.getElementById("logoutButton")
+.onclick =
+async function(){
+
+await db.auth.signOut();
+
+showLogin();
+
+};
+
+
+document
+.getElementById("adminSearch")
+.addEventListener(
+"input",
+renderAdmins
+);
+
+document
+.getElementById("authorSearch")
+.addEventListener(
+"input",
+renderAuthors
+);
+
+document
+.getElementById("bookSearch")
+.addEventListener(
+"input",
+renderBooks
+);
+
+document
+.getElementById("userSearch")
+.addEventListener(
+"input",
+renderUsers
+);
+
+
+document
+.getElementById("adminPassword")
+.addEventListener(
+"keydown",
+e=>{
+
+if(e.key==="Enter"){
+login();
+}
+
+});
+
+
+/* =========================================
+   AUTH STATE
+========================================= */
+
+db.auth.onAuthStateChange(
+(event)=>{
+
+if(event==="SIGNED_OUT"){
+showLogin();
+}
+
+}
+);
+
+
+/* =========================================
+   START
+========================================= */
+
+checkSession();
+
+</script>
+
+</body>
+
+</html>

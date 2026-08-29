@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>إنشاء حساب | كتابك</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Tahoma, sans-serif;
+      background: #f8f7fb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .signup-box {
+      width: 100%;
+      max-width: 430px;
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #6c4cff;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      text-align: center;
+      color: #77727f;
+      margin-bottom: 25px;
+    }
+
+    .avatar-area {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .avatar-preview {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #6c4cff;
+      display: block;
+      margin: 0 auto 12px;
+      background: #eee;
+    }
+
+    .avatar-label {
+      display: inline-block;
+      background: #6c4cff;
+      color: white;
+      padding: 9px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #avatar {
+      display: none;
+    }
+
+    label.input-label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 13px;
+      margin-bottom: 17px;
+      border: 1px solid #eceaf1;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #6c4cff;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #6c4cff;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .message {
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .success {
+      color: #159947;
+    }
+
+    .error {
+      color: #d93636;
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      color: #6c4cff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="signup-box">
+
+    <h1>📚 كتابك</h1>
+
+    <p class="description">
+      إنشاء حساب جديد
+    </p>
+
+    <form id="signupForm">
+
+      <!-- صورة البروفايل -->
+
+      <div class="avatar-area">
+
+        <img
+          id="avatarPreview"
+          class="avatar-preview"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23eeeeee'/%3E%3Ctext x='50' y='58' text-anchor='middle' font-size='35'%3E👤%3C/text%3E%3C/svg%3E"
+          alt="صورة البروفايل"
+        >
+
+        <label for="avatar" class="avatar-label">
+          📷 اختر صورة
+        </label>
+
+        <input
+          id="avatar"
+          type="file"
+          accept="image/*"
+        >
+
+      </div>
+
+
+      <label class="input-label" for="name">
+        الاسم
+      </label>
+
+      <input
+        id="name"
+        type="text"
+        placeholder="اكتب اسمك"
+        required
+      >
+
+
+      <label class="input-label" for="email">
+        البريد الإلكتروني
+      </label>
+
+      <input
+        id="email"
+        type="email"
+        placeholder="example@email.com"
+        required
+      >
+
+
+      <label class="input-label" for="password">
+        كلمة المرور
+      </label>
+
+      <input
+        id="password"
+        type="password"
+        placeholder="كلمة المرور"
+        minlength="6"
+        required
+      >
+
+
+      <button id="signupButton" type="submit">
+        إنشاء الحساب
+      </button>
+
+      <div id="message" class="message"></div>
+
+    </form>
+
+
+    <a class="back" href="index.html">
+      ← العودة للرئيسية
+    </a>
+
+  </div>
+
+
+  <!-- Supabase -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+
+    const SUPABASE_URL =
+      "https://lzxycymwqqbfxbhxzsua.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_lWK8vtMhmbQYil2j5-mNDQ_ilQfj4KR";
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+
+    // العناصر
+
+    const form = document.getElementById("signupForm");
+    const avatar = document.getElementById("avatar");
+    const avatarPreview = document.getElementById("avatarPreview");
+    const message = document.getElementById("message");
+    const signupButton = document.getElementById("signupButton");
+
+
+    // معاينة صورة البروفايل
+
+    avatar.addEventListener("change", function () {
+
+      const file = avatar.files[0];
+
+      if (!file) {
+        return;
+      }
+
+      if (!file.type.startsWith("image/")) {
+        alert("من فضلك اختر صورة فقط");
+        avatar.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = function (event) {
+        avatarPreview.src = event.target.result;
+      };
+
+      reader.readAsDataURL(file);
+
+    });
+
+
+    // إنشاء الحساب
+
+    form.addEventListener("submit", async function (e) {
+
+      e.preventDefault();
+
+      const name =
+        document.getElementById("name").value.trim();
+
+      const email =
+        document.getElementById("email").value.trim();
+
+      const password =
+        document.getElementById("password").value;
+
+
+      if (!name || !email || !password) {
+
+        message.textContent =
+          "من فضلك املأ كل البيانات";
+
+        message.className =
+          "message error";
+
+        return;
+      }
+
+
+      if (password.length < 6) {
+
+        message.textContent =
+          "كلمة المرور يجب أن تكون 6 أحرف على الأقل";
+
+        message.className =
+          "message error";
+
+        return;
+      }
+
+
+      signupButton.disabled = true;
+
+      signupButton.textContent =
+        "جاري إنشاء الحساب...";
+
+
+      try {
+
+        const { data, error } =
+          await db.auth.signUp({
+
+            email: email,
+
+            password: password,
+
+            options: {
+
+              data: {
+                full_name: name
+              }
+
+            }
+
+          });
+
+
+        if (error) {
+
+          console.error(error);
+
+          message.textContent =
+            "حدث خطأ: " + error.message;
+
+          message.className =
+            "message error";
+
+          signupButton.disabled = false;
+
+          signupButton.textContent =
+            "إنشاء الحساب";
+
+          return;
+        }
+
+
+        message.textContent =
+          "تم إنشاء الحساب بنجاح 🎉";
+
+        message.className =
+          "message success";
+
+
+        signupButton.textContent =
+          "تم التسجيل ✓";
+
+
+        // الانتقال للرئيسية بعد التسجيل
+
+        setTimeout(function () {
+
+          window.location.href =
+            "index.html";
+
+        }, 1500);
+
+
+      } catch (err) {
+
+        console.error(err);
+
+        message.textContent =
+          "حدث خطأ في الاتصال";
+
+        message.className =
+          "message error";
+
+        signupButton.disabled = false;
+
+        signupButton.textContent =
+          "إنشاء الحساب";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

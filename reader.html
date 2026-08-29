@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>تفاصيل الكتاب | كتابك</title>
+
+<style>
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Tahoma,sans-serif;
+  background:#f8f7fb;
+  color:#17151f;
+  line-height:1.8;
+}
+
+header{
+  background:#fff;
+  border-bottom:1px solid #eceaf1;
+}
+
+.navbar{
+  max-width:1200px;
+  height:75px;
+  margin:auto;
+  padding:0 20px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.logo{
+  color:#6c4cff;
+  font-size:25px;
+  font-weight:bold;
+}
+
+.back{
+  color:#6c4cff;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+main{
+  max-width:1100px;
+  margin:50px auto;
+  padding:0 20px;
+}
+
+.message{
+  background:#fff;
+  border-radius:20px;
+  padding:30px;
+  text-align:center;
+  box-shadow:0 10px 35px rgba(30,20,60,.06);
+}
+
+.loading{
+  color:#77727f;
+}
+
+.error{
+  color:#dc3545;
+}
+
+.book-page{
+  background:#fff;
+  border-radius:25px;
+  padding:40px;
+
+  display:grid;
+  grid-template-columns:300px 1fr;
+  gap:50px;
+
+  box-shadow:0 10px 35px rgba(30,20,60,.06);
+}
+
+.cover{
+  height:430px;
+  border-radius:15px;
+
+  background:linear-gradient(
+    145deg,
+    #c4b5fd,
+    #6c4cff
+  );
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  overflow:hidden;
+
+  font-size:100px;
+
+  box-shadow:
+    0 20px 35px rgba(30,20,60,.18);
+}
+
+.cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.tag{
+  display:inline-block;
+
+  background:#eeeaff;
+  color:#6c4cff;
+
+  padding:5px 12px;
+
+  border-radius:20px;
+
+  font-size:13px;
+
+  margin-bottom:12px;
+}
+
+h1{
+  font-size:40px;
+  margin-bottom:5px;
+}
+
+.author{
+  color:#77727f;
+  margin-bottom:20px;
+}
+
+.rating{
+  margin-bottom:25px;
+}
+
+.description{
+  color:#5d5964;
+  margin-bottom:25px;
+}
+
+.info{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:25px;
+}
+
+.info div{
+  background:#f8f7fb;
+  border-radius:12px;
+  padding:12px;
+  text-align:center;
+}
+
+.info strong{
+  display:block;
+}
+
+.price{
+  font-size:28px;
+  font-weight:bold;
+  color:#6c4cff;
+  margin-bottom:15px;
+}
+
+.buttons{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.button{
+  width:100%;
+  padding:15px;
+
+  border:0;
+  border-radius:12px;
+
+  color:white;
+
+  font-size:17px;
+  font-weight:bold;
+
+  cursor:pointer;
+
+  text-decoration:none;
+  text-align:center;
+  display:block;
+}
+
+.read{
+  background:#16a05d;
+}
+
+.read:hover{
+  background:#12824c;
+}
+
+.buy{
+  background:#6c4cff;
+}
+
+.buy:hover{
+  background:#5135d9;
+}
+
+.new-page{
+  background:#2563eb;
+}
+
+.new-page:hover{
+  background:#1d4ed8;
+}
+
+.features{
+  max-width:1100px;
+  margin:30px auto;
+  padding:0 20px;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.feature{
+  background:#fff;
+
+  padding:25px;
+
+  border-radius:15px;
+
+  text-align:center;
+
+  border:1px solid #eceaf1;
+}
+
+.feature-icon{
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+@media(max-width:700px){
+
+  .book-page{
+    grid-template-columns:1fr;
+    padding:25px;
+  }
+
+  .cover{
+    height:350px;
+  }
+
+  h1{
+    font-size:30px;
+  }
+
+  .info{
+    grid-template-columns:1fr;
+  }
+
+  .features{
+    grid-template-columns:1fr;
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="navbar">
+
+<div class="logo">
+📚 كتابك
+</div>
+
+<a
+href="index.html"
+class="back">
+
+← العودة للكتب
+
+</a>
+
+</div>
+
+</header>
+
+
+<main>
+
+
+<div
+id="loading"
+class="message loading">
+
+📚 جاري تحميل الكتاب...
+
+</div>
+
+
+<div
+id="errorContainer"
+class="message error"
+style="display:none;">
+
+</div>
+
+
+<div
+id="bookContainer"
+style="display:none;">
+
+<div class="book-page">
+
+
+<div
+class="cover"
+id="cover">
+
+📘
+
+</div>
+
+
+<div>
+
+
+<span
+class="tag"
+id="category">
+
+التصنيف
+
+</span>
+
+
+<h1 id="title">
+اسم الكتاب
+</h1>
+
+
+<div
+class="author"
+id="author">
+
+تأليف: المؤلف
+
+</div>
+
+
+<div class="rating">
+
+⭐⭐⭐⭐⭐
+
+<strong>
+4.8
+</strong>
+
+— تقييمات القراء
+
+</div>
+
+
+<p
+class="description"
+id="description">
+
+وصف الكتاب
+
+</p>
+
+
+<div class="info">
+
+
+<div>
+
+<strong id="format">
+PDF
+</strong>
+
+الصيغة
+
+</div>
+
+
+<div>
+
+<strong>
+عربي
+</strong>
+
+اللغة
+
+</div>
+
+
+<div>
+
+<strong id="freeStatus">
+مجاني
+</strong>
+
+السعر
+
+</div>
+
+
+</div>
+
+
+<div
+class="price"
+id="price">
+
+مجاني
+
+</div>
+
+
+<div class="buttons">
+
+
+<!-- قراءة داخل الموقع -->
+
+<button
+class="button read"
+id="readButton">
+
+📖 قراءة الكتاب
+
+</button>
+
+
+<!-- فتح صفحة مستقلة -->
+
+<button
+class="button new-page"
+id="newPageButton">
+
+🔗 فتح الكتاب في صفحة جديدة
+
+</button>
+
+
+<!-- شراء -->
+
+<button
+class="button buy"
+id="buyButton"
+style="display:none;">
+
+🛒 شراء الكتاب
+
+</button>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+
+<div class="features">
+
+
+<div class="feature">
+
+<div class="feature-icon">
+🔒
+</div>
+
+<strong>
+قراءة آمنة
+</strong>
+
+<p>
+الوصول إلى ملفات الكتب المرفوعة.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+📱
+</div>
+
+<strong>
+اقرأ في أي مكان
+</strong>
+
+<p>
+يمكنك قراءة الكتاب من هاتفك أو الكمبيوتر.
+</p>
+
+</div>
+
+
+<div class="feature">
+
+<div class="feature-icon">
+📚
+</div>
+
+<strong>
+مكتبتك
+</strong>
+
+<p>
+احتفظ بكتبك المفضلة في مكان واحد.
+</p>
+
+</div>
+
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+
+/* ==========================================
+   SUPABASE
+========================================== */
+
+const SUPABASE_URL =
+"https://lzxycymwqqbfxbhxzsua.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_lWK8vtMhmbQYil2j5-mNDQ_ilQfj4KR";
+
+const db =
+window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/* ==========================================
+   العناصر
+========================================== */
+
+const loading =
+document.getElementById("loading");
+
+const bookContainer =
+document.getElementById("bookContainer");
+
+const errorContainer =
+document.getElementById("errorContainer");
+
+const cover =
+document.getElementById("cover");
+
+const title =
+document.getElementById("title");
+
+const author =
+document.getElementById("author");
+
+const category =
+document.getElementById("category");
+
+const description =
+document.getElementById("description");
+
+const price =
+document.getElementById("price");
+
+const freeStatus =
+document.getElementById("freeStatus");
+
+const format =
+document.getElementById("format");
+
+const readButton =
+document.getElementById("readButton");
+
+const newPageButton =
+document.getElementById("newPageButton");
+
+const buyButton =
+document.getElementById("buyButton");
+
+
+/* ==========================================
+   رسالة الخطأ
+========================================== */
+
+function showError(message){
+
+  loading.style.display =
+    "none";
+
+  bookContainer.style.display =
+    "none";
+
+  errorContainer.style.display =
+    "block";
+
+  errorContainer.innerHTML = `
+
+    <h2>
+      ❌ تعذر فتح الكتاب
+    </h2>
+
+    <br>
+
+    <p>
+      ${escapeHtml(message)}
+    </p>
+
+  `;
+
+}
+
+
+/* ==========================================
+   حماية النص
+========================================== */
+
+function escapeHtml(text){
+
+  const div =
+    document.createElement("div");
+
+  div.textContent =
+    String(text ?? "");
+
+  return div.innerHTML;
+
+}
+
+
+/* ==========================================
+   قراءة ID الكتاب من الرابط
+========================================== */
+
+function getBookId(){
+
+  const params =
+    new URLSearchParams(
+      window.location.search
+    );
+
+  return params.get("id");
+
+}
+
+
+/* ==========================================
+   تحميل الكتاب
+========================================== */
+
+async function loadBook(){
+
+  try{
+
+    const bookId =
+      getBookId();
+
+
+    if(!bookId){
+
+      showError(
+        "لم يتم تحديد رقم الكتاب في الرابط."
+      );
+
+      return;
+
+    }
+
+
+    console.log(
+      "Book ID:",
+      bookId
+    );
+
+
+    /* ========================================
+       جلب الكتاب بالـ ID
+    ======================================== */
+
+    const {
+      data:book,
+      error
+    } =
+    await db
+      .from("books")
+      .select("*")
+      .eq("id",bookId)
+      .maybeSingle();
+
+
+    if(error){
+
+      console.error(
+        "Supabase error:",
+        error
+      );
+
+      showError(
+        "حدث خطأ أثناء تحميل الكتاب: " +
+        error.message
+      );
+
+      return;
+
+    }
+
+
+    if(!book){
+
+      showError(
+        "الكتاب غير موجود."
+      );
+
+      return;
+
+    }
+
+
+    console.log(
+      "BOOK:",
+      book
+    );
+
+
+    /* ========================================
+       البيانات
+    ======================================== */
+
+    title.textContent =
+      book.title || "كتاب";
+
+
+    author.textContent =
+      "تأليف: " +
+      (
+        book.author ||
+        "مؤلف غير معروف"
+      );
+
+
+    category.textContent =
+      book.category ||
+      "كتب";
+
+
+    description.textContent =
+      book.description ||
+      "لا يوجد وصف لهذا الكتاب.";
+
+
+    /* ========================================
+       الغلاف
+    ======================================== */
+
+    cover.innerHTML =
+      "";
+
+
+    if(book.cover_url){
+
+      const img =
+        document.createElement("img");
+
+
+      img.src =
+        book.cover_url;
+
+
+      img.alt =
+        "غلاف الكتاب";
+
+
+      img.onerror =
+        function(){
+
+          cover.innerHTML =
+            "📚";
+
+        };
+
+
+      cover.appendChild(
+        img
+      );
+
+    }else{
+
+      cover.textContent =
+        "📚";
+
+    }
+
+
+    /* ========================================
+       السعر
+    ======================================== */
+
+    const bookPrice =
+      Number(
+        book.price || 0
+      );
+
+
+    const isFree =
+      book.is_free === true ||
+      bookPrice === 0;
+
+
+    if(isFree){
+
+      price.textContent =
+        "مجاني";
+
+      freeStatus.textContent =

@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>غرفة المؤلف | كتابك</title>
+
+<style>
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Arial,Tahoma,sans-serif;
+  background:#f6f5fa;
+  color:#252331;
+  line-height:1.7;
+}
+
+.container{
+  width:min(1000px,calc(100% - 20px));
+  margin:15px auto;
+}
+
+.top{
+  background:linear-gradient(
+    135deg,
+    #201b38,
+    #635bff,
+    #8b5cf6
+  );
+
+  color:#fff;
+  padding:25px;
+  border-radius:22px;
+  margin-bottom:15px;
+}
+
+.top h1{
+  margin-bottom:5px;
+}
+
+.card{
+  background:#fff;
+  border:1px solid #e8e6ef;
+  border-radius:18px;
+  padding:20px;
+  margin-bottom:15px;
+  box-shadow:0 8px 25px rgba(40,30,80,.06);
+}
+
+.profile{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.avatar{
+  width:62px;
+  height:62px;
+  min-width:62px;
+  border-radius:50%;
+  background:#635bff;
+  color:#fff;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:24px;
+  font-weight:bold;
+}
+
+.info{
+  flex:1;
+}
+
+.info h2{
+  margin-bottom:2px;
+}
+
+.muted{
+  color:#777383;
+}
+
+.data{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:18px;
+}
+
+.data-item{
+  background:#f7f6fb;
+  border-radius:11px;
+  padding:12px;
+}
+
+.data-item span{
+  display:block;
+  color:#777383;
+  font-size:12px;
+}
+
+.data-item strong{
+  display:block;
+  margin-top:3px;
+}
+
+.buttons{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:18px;
+}
+
+button{
+  border:0;
+  cursor:pointer;
+  font:inherit;
+  border-radius:11px;
+  padding:12px 15px;
+}
+
+.primary{
+  background:#635bff;
+  color:#fff;
+}
+
+.secondary{
+  background:#eeeafc;
+  color:#635bff;
+}
+
+.logout{
+  background:#ffe5e5;
+  color:#b42318;
+}
+
+.success{
+  background:#dff7e8;
+  color:#116b3a;
+  border:1px solid #b9e9cc;
+}
+
+.pending-box{
+  background:#fff8df;
+  color:#725700;
+  border:1px solid #f0d879;
+  border-radius:16px;
+  padding:25px;
+  text-align:center;
+}
+
+.pending-icon{
+  font-size:55px;
+  margin-bottom:10px;
+}
+
+.pending-title{
+  font-size:24px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.rejected-box{
+  background:#ffe7e7;
+  color:#9e2020;
+  border:1px solid #f2baba;
+  border-radius:16px;
+  padding:25px;
+  text-align:center;
+}
+
+.rejected-icon{
+  font-size:55px;
+  margin-bottom:10px;
+}
+
+.rejected-title{
+  font-size:24px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.approved-box{
+  background:#e5f8ec;
+  color:#116b3a;
+  border:1px solid #b9e9cc;
+  border-radius:16px;
+  padding:15px;
+  text-align:center;
+  margin-bottom:18px;
+}
+
+.code-box{
+  background:#171522;
+  color:#fff;
+  border-radius:14px;
+  padding:18px;
+  text-align:center;
+}
+
+.author-code{
+  display:block;
+  font-size:24px;
+  letter-spacing:3px;
+  color:#a99dff;
+  margin:7px 0 13px;
+  font-weight:bold;
+  direction:ltr;
+}
+
+.book{
+  padding:13px;
+  background:#f7f6fb;
+  border-radius:11px;
+  margin-bottom:9px;
+}
+
+.book-title{
+  font-weight:bold;
+}
+
+.message{
+  padding:14px;
+  border-radius:11px;
+  background:#fff3cd;
+  color:#664d03;
+}
+
+.error{
+  background:#fde2e2;
+  color:#a61b1b;
+}
+
+.loading-small{
+  color:#777383;
+  padding:10px 0;
+  text-align:center;
+}
+
+@media(max-width:600px){
+
+  .data{
+    grid-template-columns:1fr;
+  }
+
+  .buttons{
+    grid-template-columns:1fr;
+  }
+
+  .top{
+    padding:20px;
+  }
+
+  .pending-title,
+  .rejected-title{
+    font-size:20px;
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+  <div class="top">
+
+    <h1>
+      ✍️ غرفة المؤلف
+    </h1>
+
+    <p>
+      منصة كتابك للكتّاب والمؤلفين.
+    </p>
+
+  </div>
+
+
+  <div id="content">
+
+    <div class="card">
+
+      جاري التحقق من حالة حساب المؤلف...
+
+    </div>
+
+  </div>
+
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+
+/* =====================================================
+   SUPABASE
+===================================================== */
+
+const SUPABASE_URL =
+"https://lzxycymwqqbfxbhxzsua.supabase.co";
+
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_lWK8vtMhmbQYil2j5-mNDQ_ilQfj4KR";
+
+
+const db =
+window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+
+
+/* =====================================================
+   حماية النصوص
+===================================================== */
+
+function escapeHtml(text){
+
+  const div =
+    document.createElement("div");
+
+  div.textContent =
+    String(text ?? "");
+
+  return div.innerHTML;
+
+}
+
+
+
+/* =====================================================
+   تسجيل الخروج
+===================================================== */
+
+async function logout(){
+
+  await db.auth.signOut();
+
+  window.location.href =
+    "index.html";
+
+}
+
+
+
+/* =====================================================
+   العودة للرئيسية
+===================================================== */
+
+function goHome(){
+
+  window.location.href =
+    "index.html";
+
+}
+
+
+
+/* =====================================================
+   تسجيل الدخول
+===================================================== */
+
+function goLogin(){
+
+  window.location.href =
+    "login.html";
+
+}
+
+
+
+/* =====================================================
+   فتح صفحة نشر الكتاب
+===================================================== */
+
+function openPublishBook(){
+
+  window.location.href =
+    "publish-book.html";
+
+}
+
+
+
+/* =====================================================
+   نسخ رمز المؤلف
+===================================================== */
+
+async function copyAuthorCode(){
+
+  const element =
+    document.querySelector(".author-code");
+
+  if(!element){
+
+    return;
+
+  }
+
+
+  const code =
+    element.textContent.trim();
+
+
+  try{
+
+    await navigator.clipboard.writeText(
+      code
+    );
+
+    alert(
+      "✅ تم نسخ رمز المؤلف."
+    );
+
+  }catch(error){
+
+    alert(
+      "رمز المؤلف:\n" +
+      code
+    );
+
+  }
+
+}
+
+
+
+/* =====================================================
+   تحميل كتب المؤلف
+===================================================== */
+
+async function loadBooksInBackground(
+  userId
+){
+
+  const container =
+    document.getElementById(
+      "booksContainer"
+    );
+
+
+  if(!container){
+
+    return;
+
+  }
+
+
+  try{
+
+    const {
+      data:books,
+      error
+    } =
+    await db
+      .from("books")
+      .select("*")
+      .eq(
+        "user_id",
+        userId
+      )
+      .order(
+        "created_at",
+        {
+          ascending:false
+        }
+      );
+
+
+    if(error){
+
+      console.error(
+        "Books error:",
+        error
+      );
+
+
+      container.innerHTML = `
+
+        <div class="message">
+
+          تعذر تحميل الكتب حاليًا.
+
+        </div>
+
+      `;
+
+      return;
+
+    }
+
+
+    if(
+      !books ||
+      books.length === 0
+    ){
+
+      container.innerHTML = `
+
+        <div class="message">
+
+          📚 لا توجد كتب منشورة حتى الآن.
+
+        </div>
+
+      `;
+
+      return;
+
+    }
+
+
+    container.innerHTML =
+      books.map(
+        function(book){
+
+          const title =
+            book.title ||
+            "كتاب بدون عنوان";
+
+
+          const category =
+            book.category ||
+            "غير محدد";
+
+
+          return `
+
+            <div class="book">
+
+              <div class="book-title">
+
+                📖
+                ${escapeHtml(title)}
+
+              </div>
+
+              <div class="muted">
+
+                التصنيف:
+                ${escapeHtml(category)}
+
+              </div>
+
+            </div>
+
+          `;
+
+        }
+      ).join("");
+
+
+  }catch(error){
+
+    console.error(
+      "Books background error:",
+      error
+    );
+
+
+    container.innerHTML = `
+
+      <div class="message">
+
+        تعذر تحميل الكتب حاليًا.
+
+      </div>
+
+    `;
+
+  }
+
+}
+
+
+
+/* =====================================================
+   عرض غرفة المؤلف بعد الموافقة
+===================================================== */
+
+function showApprovedRoom(
+  author,
+  user
+){
+
+  const content =
+    document.getElementById(
+      "content"
+    );
+
+
+  const name =
+    author.full_name ||
+    "المؤلف";
+
+
+  const firstLetter =
+    name
+      .trim()
+      .charAt(0) ||
+    "م";
+
+
+  /*
+    نستخدم الرمز الموجود في قاعدة البيانات
+  */
+
+  const authorCode =
+    author.author_code ||
+    "غير متوفر";
+
+
+  content.innerHTML = `
+
+    <!-- بيانات المؤلف -->
+
+    <div class="card">
+
+
+      <div class="approved-box">
+
+        ✅ تمت الموافقة على حسابك كمؤلف
+
+      </div>
+
+
+      <div class="profile">
+
+
+        <div class="avatar">
+
+          ${escapeHtml(firstLetter)}
+
+        </div>
+
+
+        <div class="info">
+
+          <h2>
+
+            ${escapeHtml(name)}
+
+          </h2>
+
+          <div class="muted">
+
+            ✍️ مؤلف معتمد في منصة كتابك
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+
+      <div class="data">
+
+
+        <div class="data-item">
+
+          <span>
+            مجال الكتب
+          </span>
+
+          <strong>
+
+            ${escapeHtml(
+              author.category ||
+              "غير محدد"
+            )}
+
+          </strong>
+
+        </div>
+
+
+        <div class="data-item">
+
+          <span>
+            سنة الميلاد
+          </span>
+
+          <strong>
+
+            ${escapeHtml(
+              author.birth_year ||
+              "غير محدد"
+            )}
+
+          </strong>
+
+        </div>
+
+
+        <div class="data-item">
+
+          <span>
+            البلد
+          </span>
+
+          <strong>
+
+            ${escapeHtml(
+              author.country ||
+              "غير محدد"
+            )}
+
+          </strong>
+
+        </div>
+
+
+        <div class="data-item">
+
+          <span>
+            رقم الهاتف
+          </span>
+
+          <strong dir="ltr">
+
+            ${escapeHtml(
+              author.phone ||
+              "غير مسجل"
+            )}
+
+          </strong>
+
+        </div>
+
+
+      </div>
+
+
+      <div class="buttons">
+
+
+        <button
+          class="primary"
+          onclick="openPublishBook()">
+
+          📚 نشر كتاب
+
+        </button>
+
+
+        <button
+          class="secondary"
+          onclick="goHome()">
+
+          🏠 الرئيسية
+
+        </button>
+
+
+      </div>
+
+
+      <div class="buttons">
+
+
+        <button
+          class="logout"
+          onclick="logout()">
+
+          🚪 تسجيل الخروج
+
+        </button>
+
+
+      </div>
+
+
+    </div>
+
+
+
+    <!-- رمز المؤلف -->
+
+    <div class="card">
+
+
+      <h2>
+        🔐 رمز المؤلف
+      </h2>
+
+
+      <p class="muted">
+
+        هذا هو رمز المؤلف الخاص بك.
+
+      </p>
+
+
+      <br>
+
+
+      <div class="code-box">
+
+
+        رمز المؤلف
+
+
+        <span class="author-code">
+
+          ${escapeHtml(authorCode)}
+
+        </span>
+
+
+        <button
+          class="secondary"
+          onclick="copyAuthorCode()">
+
+          📋 نسخ الرمز
+
+        </button>
+
+
+      </div>
+
+
+    </div>
+
+
+
+    <!-- الكتب -->
+
+    <div class="card">
+
+
+      <h2>
+        📚 كتبي
+      </h2>
+
+
+      <div
+        id="booksContainer"
+        class="loading-small">
+
+        جاري تحميل الكتب...
+
+      </div>
+
+
+      <br>
+
+
+      <button
+        class="primary"
+        onclick="openPublishBook()">
+
+        ➕ نشر كتاب جديد
+
+      </button>
+
+
+    </div>
+
+  `;
+
+
+  /*
+    تحميل الكتب بعد عرض الغرفة
+  */
+
+  loadBooksInBackground(
+    user.id
+  );
+
+}
+
+
+
+/* =====================================================
+   عرض رسالة الانتظار
+===================================================== */
+
+function showPendingRoom(
+  author
+){
+
+  const content =
+    document.getElementById(
+      "content"
+    );
+
+
+  const name =
+    author.full_name ||
+    "المؤلف";
+
+
+  content.innerHTML = `
+
+    <div class="card">
+
+
+      <div class="pending-box">
+
+
+        <div class="pending-icon">
+          ⏳
+        </div>
+
+
+        <div class="pending-title">
+
+          طلبك قيد المراجعة
+
+        </div>
+
+
+        <p>
+
+          أهلًا
+          <strong>
+            ${escapeHtml(name)}
+          </strong>
+
+        </p>
+
+
+        <br>
+
+
+        <p>
+
+          تم إرسال طلب الانضمام كمؤلف
+          بنجاح.
+
+        </p>
+
+
+        <p>
+
+          <strong>
+
+            انتظر حتى تتم الموافقة من الإدارة.
+
+          </strong>
+
+        </p>
+
+
+        <br>
+
+
+        <p>
+
+          لن تستطيع نشر الكتب حتى تتم الموافقة
+          على حسابك.
+
+        </p>
+
+
+      </div>
+
+
+      <div class="buttons">
+
+
+        <button
+          class="secondary"
+          onclick="goHome()">
+
+          🏠 العودة للرئيسية
+
+        </button>
+
+
+        <button
+          class="logout"
+          onclick="logout()">
+
+          🚪 تسجيل الخروج
+
+        </button>
+
+
+      </div>
+
+
+    </div>
+
+  `;
+
+}
+
+
+
+/* =====================================================
+   عرض رسالة الرفض
+===================================================== */
+
+function showRejectedRoom(
+  author
+){
+
+  const content =
+    document.getElementById(
+      "content"
+    );
+
+
+  const name =
+    author.full_name ||
+    "المؤلف";
+
+
+  content.innerHTML = `
+
+    <div class="card">
+
+
+      <div class="rejected-box">
+
+
+        <div class="rejected-icon">
+          ❌
+        </div>
+
+
+        <div class="rejected-title">
+
+          لم تتم الموافقة على طلبك
+
+        </div>
+
+
+        <p>
+
+          أهلًا
+          <strong>
+            ${escapeHtml(name)}
+          </strong>
+
+        </p>
+
+
+        <br>
+
+
+        <p>
+
+          نأسف، تم رفض طلب الانضمام كمؤلف
+          حاليًا.
+
+        </p>
+
+
+        <p>
+
+          يمكنك التواصل مع الإدارة لمعرفة
+          التفاصيل.
+
+        </p>
+
+
+      </div>
+
+
+      <div class="buttons">
+
+
+        <button
+          class="secondary"
+          onclick="goHome()">
+
+          🏠 العودة للرئيسية
+
+        </button>
+
+
+        <button
+          class="logout"
+          onclick="logout()">
+
+          🚪 تسجيل الخروج
+
+        </button>
+
+
+      </div>
+
+
+    </div>
+
+  `;
+
+}
+
+
+
+/* =====================================================
+   فتح غرفة المؤلف
+===================================================== */
+
+async function loadAuthorRoom(){
+
+  const content =
+    document.getElementById(
+      "content"
+    );
+
+
+  try{
+
+
+    /*
+      الحصول على المستخدم الحالي
+    */
+
+    const {
+      data:{
+        user
+      },
+      error:userError
+    } =
+    await db.auth.getUser();
+
+
+    if(userError){
+
+      console.error(
+        "Auth error:",
+        userError
+      );
+
+
+      content.innerHTML = `
+
+        <div class="card">
+
+          <div class="message error">
+
+            تعذر قراءة حساب تسجيل الدخول.
+
+          </div>
+
+          <br>
+
+          <button
+            class="primary"
+            onclick="location.reload()">
+
+            🔄 إعادة المحاولة
+
+          </button>
+
+        </div>
+
+      `;
+
+      return;
+
+    }
+
+
+    /*
+      غير مسجل
+    */
+
+    if(!user){
+
+      content.innerHTML = `
+
+        <div class="card">
+
+          <div class="message error">
+
+            يجب تسجيل الدخول أولًا.
+
+          </div>
+
+          <br>
+
+          <button
+            class="primary"
+            onclick="goLogin()">
+
+            🔐 تسجيل الدخول
+
+          </button>
+
+        </div>
+
+      `;
+
+      return;
+
+    }
+
+
+
+    /*
+      جلب بيانات المؤلف
+
+      لاحظ أننا أضفنا:
+      status
+      author_code
+    */
+
+    const {
+      data:author,
+      error:authorError
+    } =
+    await db
+      .from("authors")
+      .select(`
+        id,
+        user_id,
+        full_name,
+        category,
+        birth_year,
+        country,
+        phone,
+        author_code,
+        status,
+        created_at
+      `)
+      .eq(
+        "user_id",
+        user.id
+      )
+      .maybeSingle();
+
+
+    if(authorError){
+
+      console.error(
+        "Author error:",
+        authorError
+      );
+
+
+      content.innerHTML = `
+
+        <div class="card">
+
+          <div class="message error">
+
+            حدث خطأ أثناء تحميل بيانات المؤلف.
+
+            <br><br>
+
+            ${escapeHtml(
+              authorError.message
+            )}
+
+          </div>
+
+          <br>
+
+          <button
+            class="secondary"
+            onclick="location.reload()">
+
+            🔄 إعادة المحاولة
+
+          </button>
+
+        </div>
+
+      `;
+
+      return;
+
+    }
+
+
+
+    /*
+      لا يوجد طلب مؤلف
+    */
+
+    if(!author){
+
+      content.innerHTML = `
+
+        <div class="card">
+
+          <div class="message">
+
+            هذا الحساب ليس لديه طلب مؤلف.
+
+          </div>
+
+          <br>
+
+          <button
+            class="primary"
+            onclick="goHome()">
+
+            🏠 العودة للرئيسية
+
+          </button>
+
+        </div>
+
+      `;
+
+      return;
+
+    }
+
+
+
+    /*
+      تحديد الحالة
+    */
+
+    const status =
+      String(
+        author.status ||
+        "pending"
+      ).toLowerCase();
+
+
+
+    /*
+      انتظار الموافقة
+    */
+
+    if(status === "pending"){
+
+      showPendingRoom(
+        author
+      );
+
+      return;
+
+    }
+
+
+
+    /*
+      مرفوض
+    */
+
+    if(status === "rejected"){
+
+      showRejectedRoom(
+        author
+      );
+
+      return;
+
+    }
+
+
+
+    /*
+      تمت الموافقة
+    */
+
+    if(status === "approved"){
+
+      showApprovedRoom(
+        author,
+        user
+      );
+
+      return;
+
+    }
+
+
+
+    /*
+      حالة غير معروفة
+    */
+
+    content.innerHTML = `
+
+      <div class="card">
+
+        <div class="message error">
+
+          حالة حساب المؤلف غير معروفة.
+
+          <br><br>
+
+          الحالة الحالية:
+          <strong>
+            ${escapeHtml(status)}
+          </strong>
+
+        </div>
+
+        <br>
+
+        <button
+          class="secondary"
+          onclick="location.reload()">
+
+          🔄 إعادة المحاولة
+
+        </button>
+
+      </div>
+
+    `;
+
+
+  }catch(error){
+
+    console.error(
+      "Room error:",
+      error
+    );
+
+
+    content.innerHTML = `
+
+      <div class="card">
+
+        <div class="message error">
+
+          ⚠️ تعذر فتح غرفة المؤلف.
+
+          <br><br>
+
+          ${escapeHtml(
+            error.message
+          )}
+
+        </div>
+
+        <br>
+
+        <button
+          class="secondary"
+          onclick="location.reload()">
+
+          🔄 إعادة المحاولة
+
+        </button>
+
+      </div>
+
+    `;
+
+  }
+
+}
+
+
+
+/* =====================================================
+   تشغيل
+===================================================== */
+
+loadAuthorRoom();
+
+</script>
+
+</body>
+</html>

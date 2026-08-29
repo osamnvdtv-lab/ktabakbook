@@ -1,0 +1,2181 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>تفاصيل الكتاب | كتابك</title><style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+:root{
+
+--primary:#635bff;
+--primary-dark:#4b44d6;
+--secondary:#8b5cf6;
+
+--text:#252331;
+--muted:#777383;
+
+--bg:#f6f5fa;
+--card:#ffffff;
+
+--border:#e8e6ef;
+
+--success:#16a05d;
+--danger:#dc3545;
+
+--shadow:
+0 12px 35px rgba(40,30,80,.08);
+
+}
+
+body{
+
+font-family:
+Arial,
+Tahoma,
+sans-serif;
+
+background:var(--bg);
+
+color:var(--text);
+
+line-height:1.8;
+
+}
+
+body.dark{
+
+--bg:#0f0e15;
+--text:#f5f3fa;
+--card:#191822;
+--border:#302e3c;
+--muted:#aaa6b5;
+
+}
+
+button,
+input,
+textarea{
+
+font:inherit;
+
+}
+
+button{
+
+cursor:pointer;
+
+}
+
+a{
+
+text-decoration:none;
+
+color:inherit;
+
+}
+
+header{
+
+position:sticky;
+
+top:0;
+
+z-index:100;
+
+background:
+rgba(255,255,255,.95);
+
+backdrop-filter:
+blur(15px);
+
+border-bottom:
+1px solid var(--border);
+
+}
+
+body.dark header{
+
+background:
+rgba(18,17,25,.95);
+
+}
+
+.navbar{
+
+max-width:1200px;
+
+height:70px;
+
+margin:auto;
+
+padding:
+0 20px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+}
+
+.logo{
+
+font-size:24px;
+
+font-weight:900;
+
+color:var(--primary);
+
+}
+
+.back-btn{
+
+border:
+1px solid var(--border);
+
+background:
+var(--card);
+
+color:
+var(--text);
+
+padding:
+9px 16px;
+
+border-radius:
+10px;
+
+}
+
+.container{
+
+max-width:1100px;
+
+margin:auto;
+
+padding:
+35px 20px;
+
+}
+
+.book-details{
+
+background:
+var(--card);
+
+border:
+1px solid var(--border);
+
+border-radius:
+25px;
+
+padding:
+30px;
+
+display:grid;
+
+grid-template-columns:
+280px 1fr;
+
+gap:
+35px;
+
+box-shadow:
+var(--shadow);
+
+}
+
+.book-cover{
+
+width:100%;
+
+height:390px;
+
+border-radius:
+18px;
+
+overflow:hidden;
+
+background:
+linear-gradient(
+145deg,
+#ddd6fe,
+#a78bfa
+);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:80px;
+
+}
+
+.book-cover img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+}
+
+.book-info h1{
+
+font-size:36px;
+
+line-height:1.3;
+
+margin-bottom:
+8px;
+
+}
+
+.author{
+
+color:
+var(--muted);
+
+margin-bottom:
+20px;
+
+}
+
+.rating-box{
+
+display:flex;
+
+align-items:center;
+
+gap:
+10px;
+
+margin-bottom:
+20px;
+
+}
+
+.stars{
+
+color:#f5b301;
+
+font-size:25px;
+
+letter-spacing:2px;
+
+}
+
+.rating-number{
+
+font-weight:bold;
+
+}
+
+.description{
+
+color:
+var(--muted);
+
+font-size:16px;
+
+margin-bottom:
+25px;
+
+white-space:
+pre-line;
+
+}
+
+.book-actions{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:
+10px;
+
+}
+
+.primary-btn,
+.secondary-btn{
+
+border:0;
+
+padding:
+12px 20px;
+
+border-radius:
+11px;
+
+font-weight:bold;
+
+}
+
+.primary-btn{
+
+background:
+var(--primary);
+
+color:#fff;
+
+}
+
+.primary-btn:hover{
+
+background:
+var(--primary-dark);
+
+}
+
+.secondary-btn{
+
+background:
+rgba(99,91,255,.1);
+
+color:
+var(--primary);
+
+}
+
+.secondary-btn.active{
+
+background:
+var(--success);
+
+color:#fff;
+
+}
+
+.price{
+
+margin-top:
+20px;
+
+font-size:
+20px;
+
+font-weight:bold;
+
+color:
+var(--primary);
+
+}
+
+.section{
+
+margin-top:
+35px;
+
+background:
+var(--card);
+
+border:
+1px solid var(--border);
+
+border-radius:
+20px;
+
+padding:
+25px;
+
+}
+
+.section h2{
+
+margin-bottom:
+20px;
+
+}
+
+.reader{
+
+display:none;
+
+}
+
+.reader.show{
+
+display:block;
+
+}
+
+.reader-box{
+
+background:
+#fffdf5;
+
+color:
+#29251f;
+
+border-radius:
+18px;
+
+padding:
+35px;
+
+line-height:
+2.3;
+
+font-size:
+18px;
+
+white-space:
+pre-line;
+
+border:
+1px solid #eee3c4;
+
+min-height:
+200px;
+
+}
+
+body.dark .reader-box{
+
+background:
+#211f19;
+
+color:
+#eee8d5;
+
+border-color:
+#393426;
+
+}
+
+.info-box{
+
+background:
+rgba(99,91,255,.08);
+
+border:
+1px solid rgba(99,91,255,.15);
+
+color:
+var(--text);
+
+padding:
+15px;
+
+border-radius:
+12px;
+
+margin-bottom:
+15px;
+
+}
+
+.rate-area{
+
+display:flex;
+
+gap:
+4px;
+
+margin-bottom:
+15px;
+
+}
+
+.rate-star{
+
+border:0;
+
+background:
+transparent;
+
+font-size:
+38px;
+
+color:#ccc;
+
+padding:
+2px;
+
+}
+
+.rate-star.active{
+
+color:#f5b301;
+
+}
+
+.review-input{
+
+width:100%;
+
+min-height:
+110px;
+
+resize:vertical;
+
+padding:
+13px;
+
+border:
+1px solid var(--border);
+
+border-radius:
+12px;
+
+background:
+var(--card);
+
+color:
+var(--text);
+
+outline:none;
+
+margin-bottom:
+12px;
+
+}
+
+.review-input:focus{
+
+border-color:
+var(--primary);
+
+}
+
+.submit-review{
+
+border:0;
+
+background:
+var(--primary);
+
+color:#fff;
+
+padding:
+11px 18px;
+
+border-radius:
+10px;
+
+}
+
+.submit-review:disabled{
+
+opacity:.6;
+
+cursor:not-allowed;
+
+}
+
+.message{
+
+margin-top:
+12px;
+
+font-weight:bold;
+
+}
+
+.review{
+
+padding:
+18px 0;
+
+border-bottom:
+1px solid var(--border);
+
+}
+
+.review:last-child{
+
+border-bottom:0;
+
+}
+
+.review-head{
+
+display:flex;
+
+justify-content:space-between;
+
+gap:
+15px;
+
+margin-bottom:
+5px;
+
+}
+
+.review-name{
+
+font-weight:bold;
+
+}
+
+.review-date{
+
+font-size:
+12px;
+
+color:
+var(--muted);
+
+}
+
+.review-stars{
+
+color:#f5b301;
+
+}
+
+.review-text{
+
+color:
+var(--muted);
+
+margin-top:
+5px;
+
+white-space:
+pre-line;
+
+}
+
+.empty{
+
+color:
+var(--muted);
+
+text-align:center;
+
+padding:
+20px;
+
+}
+
+.loading{
+
+text-align:center;
+
+padding:
+60px;
+
+color:
+var(--muted);
+
+font-size:
+18px;
+
+}
+
+.error-box{
+
+text-align:center;
+
+background:
+var(--card);
+
+border:
+1px solid var(--border);
+
+border-radius:
+20px;
+
+padding:
+40px;
+
+box-shadow:
+var(--shadow);
+
+}
+
+.error-box .icon{
+
+font-size:
+60px;
+
+margin-bottom:
+15px;
+
+}
+
+.error-box h2{
+
+margin-bottom:
+10px;
+
+}
+
+.error-box p{
+
+color:
+var(--muted);
+
+margin-bottom:
+20px;
+
+}
+
+@media(max-width:750px){
+
+.book-details{
+
+grid-template-columns:
+1fr;
+
+}
+
+.book-cover{
+
+height:
+350px;
+
+max-width:
+270px;
+
+margin:auto;
+
+}
+
+.book-info h1{
+
+font-size:
+28px;
+
+}
+
+.book-actions{
+
+flex-direction:
+column;
+
+}
+
+.book-actions button{
+
+width:
+100%;
+
+}
+
+}
+
+</style></head><body><header><div class="navbar"><a href="index.html"
+class="logo">
+
+📚 كتابك
+
+</a><button
+class="back-btn"
+onclick="history.back()">
+
+← رجوع
+
+</button></div></header><main class="container"><div
+id="loading"
+class="loading">📚
+<br>
+جاري تحميل الكتاب...
+
+</div><div
+id="errorPage"
+style="display:none"><div class="error-box"><div class="icon">
+📚
+</div><h2 id="errorTitle">
+حدث خطأ
+</h2><p id="errorText">
+تعذر تحميل الكتاب.
+</p><button
+class="primary-btn"
+onclick="history.back()">
+
+← رجوع
+
+</button></div></div><div
+id="bookPage"
+style="display:none"><section class="book-details"><div
+class="book-cover"
+id="bookCover">📚
+
+</div><div class="book-info"><h1 id="bookTitle">
+اسم الكتاب
+</h1><div
+class="author"
+id="bookAuthor">مؤلف غير معروف
+
+</div><div class="rating-box"><div
+class="stars"
+id="averageStars">☆☆☆☆☆
+
+</div><div
+class="rating-number"
+id="averageRating">0.0
+
+</div><div style="color:var(--muted)">(
+<span id="reviewsCount">
+0
+</span>
+تقييم
+)
+
+</div></div><div
+class="description"
+id="bookDescription">لا يوجد وصف لهذا الكتاب.
+
+</div><div class="book-actions"><button
+class="primary-btn"
+id="readButton">
+
+📖 اقرأ الكتاب
+
+</button><button
+class="secondary-btn"
+id="libraryButton">
+
+📚 أضف إلى كتبي
+
+</button></div><div
+class="price"
+id="bookPrice"></div></div></section><!-- =========================
+مكان عرض الكتاب
+========================= --><section
+class="reader"
+id="reader"><div class="section"><h2>
+📖 قراءة الكتاب
+</h2><div
+id="readerMessage"
+class="info-box"></div><button
+id="openBookButton"
+class="primary-btn"
+style="width:100%;margin-top:10px">
+
+📖 فتح الكتاب
+
+</button></div></section><!-- =========================
+التقييم
+========================= --><section class="section"><h2>
+⭐ قيّم الكتاب
+</h2><div
+class="info-box"
+id="loginMessage"
+style="display:none">يجب تسجيل الدخول حتى تستطيع تقييم الكتاب.
+
+</div><div id="ratingArea"><div class="rate-area"><button
+class="rate-star"
+data-rating="5">
+★
+</button>
+
+<button
+class="rate-star"
+data-rating="4">
+★
+</button>
+
+<button
+class="rate-star"
+data-rating="3">
+★
+</button>
+
+<button
+class="rate-star"
+data-rating="2">
+★
+</button>
+
+<button
+class="rate-star"
+data-rating="1">
+★
+</button>
+
+</div><textarea
+id="reviewText"
+class="review-input"
+placeholder="اكتب رأيك عن الكتاب..."></textarea><button
+class="submit-review"
+id="submitReview">
+
+إرسال التقييم
+
+</button><div
+class="message"
+id="reviewMessage">
+</div></div></section><!-- =========================
+التقييمات
+========================= --><section class="section"><h2>
+💬 تقييمات القراء
+</h2><div id="reviews"><div class="empty">
+جاري تحميل التقييمات...
+</div></div></section></div></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+
+const SUPABASE_URL =
+"https://lzxycymwqqbfxbhxzsua.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_lWK8vtMhmbQYil2j5-mNDQ_ilQfj4KR";
+
+const db =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_PUBLISHABLE_KEY
+);
+
+const loading =
+document.getElementById("loading");
+
+const errorPage =
+document.getElementById("errorPage");
+
+const errorTitle =
+document.getElementById("errorTitle");
+
+const errorText =
+document.getElementById("errorText");
+
+const bookPage =
+document.getElementById("bookPage");
+
+const bookTitle =
+document.getElementById("bookTitle");
+
+const bookAuthor =
+document.getElementById("bookAuthor");
+
+const bookDescription =
+document.getElementById("bookDescription");
+
+const bookCover =
+document.getElementById("bookCover");
+
+const bookPrice =
+document.getElementById("bookPrice");
+
+const averageStars =
+document.getElementById("averageStars");
+
+const averageRating =
+document.getElementById("averageRating");
+
+const reviewsCount =
+document.getElementById("reviewsCount");
+
+const reviews =
+document.getElementById("reviews");
+
+const readButton =
+document.getElementById("readButton");
+
+const openBookButton =
+document.getElementById("openBookButton");
+
+const libraryButton =
+document.getElementById("libraryButton");
+
+const reader =
+document.getElementById("reader");
+
+const readerMessage =
+document.getElementById("readerMessage");
+
+const loginMessage =
+document.getElementById("loginMessage");
+
+const ratingArea =
+document.getElementById("ratingArea");
+
+const reviewText =
+document.getElementById("reviewText");
+
+const submitReview =
+document.getElementById("submitReview");
+
+const reviewMessage =
+document.getElementById("reviewMessage");
+
+let currentBook = null;
+
+let currentUser = null;
+
+let selectedRating = 0;
+
+
+/* =====================================================
+حماية النصوص
+===================================================== */
+
+function escapeHtml(text){
+
+const div =
+document.createElement("div");
+
+div.textContent =
+String(text ?? "");
+
+return div.innerHTML;
+
+}
+
+
+/* =====================================================
+الحصول على الرابط الحقيقي للكتاب
+يدعم:
+file_url
+url
+book_url
+pdf_url
+google_drive_url
+drive_url
+mediafire_url
+===================================================== */
+
+function getBookUrl(book){
+
+const fields = [
+
+"file_url",
+
+"url",
+
+"book_url",
+
+"pdf_url",
+
+"google_drive_url",
+
+"drive_url",
+
+"mediafire_url"
+
+];
+
+for(
+const field of fields
+){
+
+const value =
+book[field];
+
+if(
+value &&
+typeof value === "string" &&
+value.trim() !== ""
+){
+
+return value.trim();
+
+}
+
+}
+
+return "";
+
+}
+
+
+/* =====================================================
+تحويل Google Drive
+===================================================== */
+
+function normalizeBookUrl(url){
+
+if(!url){
+
+return "";
+
+}
+
+url =
+url.trim();
+
+/*
+لو رابط Google Drive من نوع:
+https://drive.google.com/file/d/FILE_ID/view
+*/
+
+const match =
+url.match(
+/drive\.google\.com\/file\/d\/([^/]+)/
+);
+
+if(match){
+
+return
+"https://drive.google.com/file/d/" +
+match[1] +
+"/view";
+
+}
+
+/*
+لو رابط Google Drive من نوع:
+https://drive.google.com/open?id=FILE_ID
+*/
+
+const idMatch =
+url.match(
+/[?&]id=([^&]+)/
+);
+
+if(
+url.includes("drive.google.com") &&
+idMatch
+){
+
+return
+"https://drive.google.com/file/d/" +
+idMatch[1] +
+"/view";
+
+}
+
+return url;
+
+}
+
+
+/* =====================================================
+فتح الكتاب
+===================================================== */
+
+function openBook(){
+
+if(!currentBook){
+
+alert("لم يتم تحميل بيانات الكتاب.");
+
+return;
+
+}
+
+const rawUrl =
+getBookUrl(currentBook);
+
+if(!rawUrl){
+
+reader.classList.add("show");
+
+readerMessage.innerHTML = `
+
+⚠️ لم يتم إضافة رابط الكتاب بعد.
+
+<br><br>
+
+يجب أن يحتوي الكتاب على رابط في أحد الحقول:
+
+<br><br>
+
+<strong>
+file_url
+</strong>
+
+أو
+
+<strong>
+url
+</strong>
+
+<br><br>
+
+ويمكن أن يكون الرابط PDF أو Google Drive أو MediaFire.
+
+`;
+
+reader.scrollIntoView({
+behavior:"smooth"
+});
+
+return;
+
+}
+
+const finalUrl =
+normalizeBookUrl(rawUrl);
+
+reader.classList.add("show");
+
+readerMessage.innerHTML = `
+
+✅ تم العثور على رابط الكتاب.
+
+<br>
+
+اضغط على الزر بالأسفل لفتح الكتاب.
+
+`;
+
+openBookButton.onclick =
+function(){
+
+window.open(
+finalUrl,
+"_blank",
+"noopener,noreferrer"
+);
+
+};
+
+reader.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+/* =====================================================
+الحصول على الكتاب
+===================================================== */
+
+function getBookParameter(){
+
+const params =
+new URLSearchParams(
+window.location.search
+);
+
+return {
+
+id:
+params.get("id") ||
+params.get("book_id"),
+
+title:
+params.get("title"),
+
+search:
+params.get("search")
+
+};
+
+}
+
+
+/* =====================================================
+تحميل الكتاب
+===================================================== */
+
+async function loadBook(){
+
+try{
+
+const params =
+getBookParameter();
+
+if(
+!params.id &&
+!params.title &&
+!params.search
+){
+
+showError(
+"لم يتم تحديد الكتاب",
+"افتح الكتاب من الصفحة الرئيسية."
+);
+
+return;
+
+}
+
+let book = null;
+
+
+/* البحث بالـ ID */
+
+if(params.id){
+
+const result =
+await db
+.from("books")
+.select("*")
+.eq(
+"id",
+params.id
+)
+.maybeSingle();
+
+if(result.error){
+
+console.error(
+"Book ID error:",
+result.error
+);
+
+}
+
+if(result.data){
+
+book =
+result.data;
+
+}
+
+}
+
+
+/* البحث بالعنوان */
+
+if(
+!book &&
+(params.title || params.search)
+){
+
+const title =
+params.title ||
+params.search;
+
+let result =
+await db
+.from("books")
+.select("*")
+.eq(
+"title",
+title
+)
+.limit(1);
+
+if(
+!result.error &&
+result.data &&
+result.data.length
+){
+
+book =
+result.data[0];
+
+}
+
+if(!book){
+
+result =
+await db
+.from("books")
+.select("*")
+.ilike(
+"title",
+"%" + title + "%"
+)
+.limit(1);
+
+if(
+!result.error &&
+result.data &&
+result.data.length
+){
+
+book =
+result.data[0];
+
+}
+
+}
+
+}
+
+
+/* الكتاب غير موجود */
+
+if(!book){
+
+showError(
+"الكتاب غير موجود",
+"لم نتمكن من العثور على هذا الكتاب."
+);
+
+return;
+
+}
+
+currentBook =
+book;
+
+renderBook(book);
+
+loading.style.display =
+"none";
+
+bookPage.style.display =
+"block";
+
+loadLibraryState();
+
+await loadReviews();
+
+}catch(error){
+
+console.error(
+"Load book error:",
+error
+);
+
+showError(
+"حدث خطأ",
+error.message ||
+"حدث خطأ أثناء تحميل الكتاب."
+);
+
+}
+
+}
+
+
+/* =====================================================
+عرض الكتاب
+===================================================== */
+
+function renderBook(book){
+
+document.title =
+(book.title || "كتاب") +
+" | كتابك";
+
+bookTitle.textContent =
+book.title ||
+"كتاب بدون اسم";
+
+bookAuthor.textContent =
+book.author ||
+"مؤلف غير معروف";
+
+bookDescription.textContent =
+book.description ||
+"لا يوجد وصف لهذا الكتاب.";
+
+
+/* السعر */
+
+if(book.is_free === true){
+
+bookPrice.innerHTML = `
+
+<span style="color:var(--success)">
+مجاني
+</span>
+
+`;
+
+}else{
+
+bookPrice.textContent =
+(
+book.price || 0
+) +
+" ج.م";
+
+}
+
+
+/* الغلاف */
+
+const coverUrl =
+book.cover_url ||
+book.cover ||
+book.image_url ||
+book.image;
+
+if(coverUrl){
+
+bookCover.innerHTML = `
+
+<img
+src="${escapeHtml(coverUrl)}"
+alt="${escapeHtml(book.title || "غلاف الكتاب")}"
+>
+
+`;
+
+}else{
+
+bookCover.innerHTML =
+"📚";
+
+}
+
+
+/* زر القراءة */
+
+readButton.onclick =
+openBook;
+
+
+/* المكتبة */
+
+libraryButton.onclick =
+toggleLibrary;
+
+}
+
+
+/* =====================================================
+المستخدم
+===================================================== */
+
+async function loadUser(){
+
+try{
+
+const result =
+await db.auth.getUser();
+
+currentUser =
+result.data?.user ||
+null;
+
+if(!currentUser){
+
+loginMessage.style.display =
+"block";
+
+ratingArea.style.display =
+"none";
+
+}else{
+
+loginMessage.style.display =
+"none";
+
+ratingArea.style.display =
+"block";
+
+}
+
+}catch(error){
+
+console.error(
+"User error:",
+error
+);
+
+}
+
+}
+
+
+/* =====================================================
+التقييمات المحلية
+===================================================== */
+
+function getLocalReviews(){
+
+if(!currentBook){
+
+return [];
+
+}
+
+const key =
+"ketabak_reviews_" +
+currentBook.id;
+
+try{
+
+return JSON.parse(
+localStorage.getItem(key)
+) || [];
+
+}catch{
+
+return [];
+
+}
+
+}
+
+
+function saveLocalReviews(data){
+
+if(!currentBook){
+
+return;
+
+}
+
+const key =
+"ketabak_reviews_" +
+currentBook.id;
+
+localStorage.setItem(
+key,
+JSON.stringify(data)
+);
+
+}
+
+
+/* =====================================================
+تحميل التقييمات
+===================================================== */
+
+async function loadReviews(){
+
+const data =
+getLocalReviews();
+
+renderReviews(data);
+
+updateRating(data);
+
+}
+
+
+/* =====================================================
+عرض التقييمات
+===================================================== */
+
+function renderReviews(data){
+
+if(
+!data ||
+!data.length
+){
+
+reviews.innerHTML = `
+
+<div class="empty">
+
+لا توجد تقييمات لهذا الكتاب حتى الآن.
+
+<br>
+
+كن أول من يقيّم الكتاب ⭐
+
+</div>
+
+`;
+
+return;
+
+}
+
+reviews.innerHTML =
+data
+.slice()
+.reverse()
+.map(
+review => {
+
+const rating =
+Math.max(
+0,
+Math.min(
+5,
+Number(review.rating || 0)
+)
+);
+
+const stars =
+"★".repeat(rating) +
+"☆".repeat(5-rating);
+
+return `
+
+<div class="review">
+
+<div class="review-head">
+
+<div>
+
+<div class="review-name">
+
+${escapeHtml(
+review.name ||
+"قارئ"
+)}
+
+</div>
+
+<div class="review-stars">
+
+${stars}
+
+</div>
+
+</div>
+
+<div class="review-date">
+
+${escapeHtml(
+review.date || ""
+)}
+
+</div>
+
+</div>
+
+<div class="review-text">
+
+${escapeHtml(
+review.text || ""
+)}
+
+</div>
+
+</div>
+
+`;
+
+}
+)
+.join("");
+
+}
+
+
+/* =====================================================
+حساب المتوسط
+===================================================== */
+
+function updateRating(data){
+
+if(
+!data ||
+!data.length
+){
+
+averageRating.textContent =
+"0.0";
+
+reviewsCount.textContent =
+"0";
+
+averageStars.textContent =
+"☆☆☆☆☆";
+
+return;
+
+}
+
+let total = 0;
+
+data.forEach(
+review => {
+
+total +=
+Number(
+review.rating || 0
+);
+
+});
+
+const average =
+total /
+data.length;
+
+averageRating.textContent =
+average.toFixed(1);
+
+reviewsCount.textContent =
+data.length;
+
+const rounded =
+Math.round(average);
+
+averageStars.textContent =
+"★".repeat(rounded) +
+"☆".repeat(5-rounded);
+
+}
+
+
+/* =====================================================
+اختيار النجوم
+===================================================== */
+
+document
+.querySelectorAll(".rate-star")
+.forEach(
+button => {
+
+button.addEventListener(
+"click",
+function(){
+
+selectedRating =
+Number(
+this.dataset.rating
+);
+
+document
+.querySelectorAll(".rate-star")
+.forEach(
+star => {
+
+const value =
+Number(
+star.dataset.rating
+);
+
+if(
+value <= selectedRating
+){
+
+star.classList.add(
+"active"
+);
+
+}else{
+
+star.classList.remove(
+"active"
+);
+
+}
+
+});
+
+});
+
+}
+);
+
+
+/* =====================================================
+إرسال التقييم
+===================================================== */
+
+submitReview.onclick =
+async function(){
+
+try{
+
+reviewMessage.textContent =
+"";
+
+if(!currentUser){
+
+reviewMessage.style.color =
+"var(--danger)";
+
+reviewMessage.textContent =
+"يجب تسجيل الدخول أولًا.";
+
+return;
+
+}
+
+if(
+selectedRating < 1
+){
+
+reviewMessage.style.color =
+"var(--danger)";
+
+reviewMessage.textContent =
+"اختر عدد النجوم أولًا.";
+
+return;
+
+}
+
+const text =
+reviewText.value.trim();
+
+if(!text){
+
+reviewMessage.style.color =
+"var(--danger)";
+
+reviewMessage.textContent =
+"اكتب رأيك عن الكتاب.";
+
+return;
+
+}
+
+submitReview.disabled =
+true;
+
+const name =
+currentUser
+.user_metadata
+?.full_name ||
+
+currentUser
+.email
+?.split("@")[0] ||
+
+"قارئ";
+
+const review = {
+
+id:
+Date.now(),
+
+user_id:
+currentUser.id,
+
+name:
+name,
+
+rating:
+selectedRating,
+
+text:
+text,
+
+date:
+new Date()
+.toLocaleDateString(
+"ar-EG"
+)
+
+};
+
+const data =
+getLocalReviews();
+
+data.push(review);
+
+saveLocalReviews(data);
+
+renderReviews(data);
+
+updateRating(data);
+
+reviewText.value =
+"";
+
+selectedRating =
+0;
+
+document
+.querySelectorAll(".rate-star")
+.forEach(
+star =>
+star.classList.remove("active")
+);
+
+reviewMessage.style.color =
+"var(--success)";
+
+reviewMessage.textContent =
+"تم إرسال تقييمك بنجاح ✓";
+
+}catch(error){
+
+console.error(error);
+
+reviewMessage.style.color =
+"var(--danger)";
+
+reviewMessage.textContent =
+"حدث خطأ أثناء إرسال التقييم.";
+
+}finally{
+
+submitReview.disabled =
+false;
+
+}
+
+};
+
+
+/* =====================================================
+المكتبة
+===================================================== */
+
+function getLibrary(){
+
+try{
+
+return JSON.parse(
+localStorage.getItem(
+"ketabak_my_books"
+)
+) || [];
+
+}catch{
+
+return [];
+
+}
+
+}
+
+
+function saveLibrary(data){
+
+localStorage.setItem(
+"ketabak_my_books",
+JSON.stringify(data)
+);
+
+}
+
+
+function loadLibraryState(){
+
+if(!currentBook){
+
+return;
+
+}
+
+const library =
+getLibrary();
+
+const exists =
+library.some(
+id =>
+String(id) ===
+String(currentBook.id)
+);
+
+if(exists){
+
+libraryButton.textContent =
+"✓ موجود في كتبي";
+
+libraryButton.classList.add(
+"active"
+);
+
+}else{
+
+libraryButton.textContent =
+"📚 أضف إلى كتبي";
+
+libraryButton.classList.remove(
+"active"
+);
+
+}
+
+}
+
+
+function toggleLibrary(){
+
+if(!currentBook){
+
+return;
+
+}
+
+const library =
+getLibrary();
+
+const id =
+String(currentBook.id);
+
+const index =
+library.findIndex(
+bookId =>
+String(bookId) === id
+);
+
+if(index !== -1){
+
+library.splice(
+index,
+1
+);
+
+saveLibrary(library);
+
+libraryButton.textContent =
+"📚 أضف إلى كتبي";
+
+libraryButton.classList.remove(
+"active"
+);
+
+alert(
+"تمت إزالة الكتاب من كتبي."
+);
+
+return;
+
+}
+
+library.push(
+currentBook.id
+);
+
+saveLibrary(library);
+
+libraryButton.textContent =
+"✓ موجود في كتبي";
+
+libraryButton.classList.add(
+"active"
+);
+
+alert(
+"تمت إضافة الكتاب إلى كتبي بنجاح."
+);
+
+}
+
+
+/* =====================================================
+خطأ
+===================================================== */
+
+function showError(
+title,
+text
+){
+
+loading.style.display =
+"none";
+
+bookPage.style.display =
+"none";
+
+errorPage.style.display =
+"block";
+
+errorTitle.textContent =
+title;
+
+errorText.textContent =
+text;
+
+}
+
+
+/* =====================================================
+الوضع الليلي
+===================================================== */
+
+function loadTheme(){
+
+if(
+localStorage.getItem(
+"ketabak_theme"
+) === "dark"
+){
+
+document.body.classList.add(
+"dark"
+);
+
+}
+
+}
+
+
+/* =====================================================
+تشغيل
+===================================================== */
+
+async function start(){
+
+loadTheme();
+
+await loadUser();
+
+await loadBook();
+
+}
+
+start();
+
+</script></body></html>

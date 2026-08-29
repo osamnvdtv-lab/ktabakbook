@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>الأشخاص | كتابك</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #6c4cff;
+      --primary-dark: #5135d9;
+      --bg: #f8f7fb;
+      --white: #fff;
+      --dark: #17151f;
+      --muted: #77727f;
+      --border: #eceaf1;
+      --success: #159947;
+      --danger: #d93636;
+    }
+
+    body {
+      font-family: Arial, Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .navbar {
+      max-width: 1100px;
+      height: 70px;
+      margin: auto;
+      padding: 0 20px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .logo {
+      color: var(--primary);
+      font-size: 24px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .back {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .top {
+      margin-bottom: 25px;
+    }
+
+    .top h1 {
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+
+    .top p {
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--dark);
+      padding: 11px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .tab.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .people {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .person {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(30,20,60,.05);
+    }
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #e6e0ff;
+      margin-bottom: 10px;
+      background: #eee;
+    }
+
+    .name {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .status {
+      color: var(--success);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .action {
+      width: 100%;
+      border: 0;
+      background: var(--primary);
+      color: white;
+      padding: 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .action:hover {
+      background: var(--primary-dark);
+    }
+
+    .action.pending {
+      background: #aaa5b5;
+      cursor: default;
+    }
+
+    .action.accept {
+      background: var(--success);
+    }
+
+    .action.reject {
+      background: var(--danger);
+      margin-top: 8px;
+    }
+
+    .empty {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 35px;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    .message {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .error {
+      color: var(--danger);
+    }
+
+    @media (max-width: 800px) {
+      .people {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 550px) {
+      .people {
+        grid-template-columns: 1fr;
+      }
+
+      .top h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="navbar">
+
+    <a href="index.html" class="logo">
+      📚 كتابك
+    </a>
+
+    <a href="index.html" class="back">
+      ← الرئيسية
+    </a>
+
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="top">
+    <h1>👥 الأشخاص</h1>
+    <p>اكتشف الأشخاص الموجودين على كتابك وتواصل معهم.</p>
+  </div>
+
+  <div class="tabs">
+
+    <button
+      class="tab active"
+      id="peopleTab"
+      onclick="showPeople()">
+      👥 الأشخاص
+    </button>
+
+    <button
+      class="tab"
+      id="requestsTab"
+      onclick="showRequests()">
+      🤝 طلبات الصداقة
+    </button>
+
+  </div>
+
+  <div id="message" class="message"></div>
+
+  <div id="people" class="people"></div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+const SUPABASE_URL =
+  "https://lzxycymwqqbfxbhxzsua.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_lWK8vtMhmbQYil2j5-mNDQ_ilQfj4KR";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+
+let currentUser = null;
+
+
+/* =========================
+   تشغيل الصفحة
+========================= */
+
+async function init() {
+
+  const {
+    data: {
+      user
+    }
+  } = await db.auth.getUser();
+
+  if (!user) {
+
+    window.location.href = "login.html";
+    return;
+  }
+
+  currentUser = user;
+
+  await loadPeople();
+}
+
+
+/* =========================
+   الأشخاص
+========================= */
+
+async function loadPeople() {
+
+  const container =
+    document.getElementById("people");
+
+  container.innerHTML =
+    '<div class="empty">جاري تحميل الأشخاص...</div>';
+
+
+  const {
+    data: profiles,
+    error
+  } = await db
+    .from("profiles")
+    .select("id, full_name, avatar_url")
+    .neq("id", currentUser.id)
+    .order("full_name", {
+      ascending: true
+    });
+
+
+  if (error) {
+
+    console.error(error);
+
+    container.innerHTML =
+      '<div class="empty error">حدث خطأ أثناء تحميل الأشخاص.</div>';
+
+    return;
+  }
+
+
+  if (!profiles || profiles.length === 0) {
+
+    container.innerHTML =
+      '<div class="empty">لا يوجد أشخاص آخرون حاليًا.</div>';
+
+    return;
+  }
+
+
+  const {
+    data: requests
+  } = await db
+    .from("friend_requests")
+    .select("*")
+    .or(
+      `sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id}`
+    );
+
+
+  container.innerHTML = profiles.map(profile => {
+
+    const request =
+      requests?.find(r =>
+        (r.sender_id === currentUser.id &&
+         r.receiver_id === profile.id) ||
+
+        (r.receiver_id === currentUser.id &&
+         r.sender_id === profile.id)
+      );
+
+
+    let button = "";
+
+
+    if (!request) {
+
+      button = `
+        <button
+          class="action"
+          onclick="sendRequest('${profile.id}')">
+          🤝 إضافة صديق
+        </button>
+      `;
+
+    }
+
+    else if (
+      request.status === "pending" &&
+      request.sender_id === currentUser.id
+    ) {
+
+      button = `
+        <button class="action pending" disabled>
+          ⏳ تم إرسال الطلب
+        </button>
+      `;
+
+    }
+
+    else if (
+      request.status === "pending" &&
+      request.receiver_id === currentUser.id
+    ) {
+
+      button = `
+        <button
+          class="action accept"
+          onclick="acceptRequest('${request.id}')">
+          ✅ قبول الطلب
+        </button>
+
+        <button
+          class="action reject"
+          onclick="rejectRequest('${request.id}')">
+          ❌ رفض
+        </button>
+      `;
+
+    }
+
+    else if (request.status === "accepted") {
+
+      button = `
+        <button
+          class="action"
+          onclick="openChat('${profile.id}')">
+          💬 مراسلة
+        </button>
+      `;
+
+    }
+
+    else {
+
+      button = `
+        <button
+          class="action"
+          onclick="sendRequest('${profile.id}')">
+          🤝 إضافة صديق
+        </button>
+      `;
+
+    }
+
+
+    const avatar =
+      profile.avatar_url ||
+      "https://via.placeholder.com/90?text=👤";
+
+
+    return `
+
+      <div class="person">
+
+        <img
+          class="avatar"
+          src="${avatar}"
+          alt="صورة المستخدم"
+        >
+
+        <div class="name">
+          ${escapeHtml(
+            profile.full_name || "مستخدم"
+          )}
+        </div>
+
+        <div class="status">
+          🟢 عضو في كتابك
+        </div>
+
+        ${button}
+
+      </div>
+
+    `;
+
+  }).join("");
+
+}
+
+
+/* =========================
+   إرسال طلب صداقة
+========================= */
+
+async function sendRequest(receiverId) {
+
+  const {
+    error
+  } = await db
+    .from("friend_requests")
+    .insert({
+
+      sender_id: currentUser.id,
+
+      receiver_id: receiverId,
+
+      status: "pending"
+
+    });
+
+
+  if (error) {
+
+    console.error(error);
+
+    showMessage(
+      "تعذر إرسال طلب الصداقة.",
+      true
+    );
+
+    return;
+  }
+
+
+  showMessage(
+    "تم إرسال طلب الصداقة 🤝"
+  );
+
+  await loadPeople();
+
+}
+
+
+/* =========================
+   قبول الطلب
+========================= */
+
+async function acceptRequest(requestId) {
+
+  const {
+    error
+  } = await db
+    .from("friend_requests")
+    .update({
+      status: "accepted"
+    })
+    .eq("id", requestId);
+
+
+  if (error) {
+
+    console.error(error);
+
+    showMessage(
+      "تعذر قبول الطلب.",
+      true
+    );
+
+    return;
+  }
+
+
+  showMessage(
+    "تم قبول طلب الصداقة ✅"
+  );
+
+  await loadPeople();
+
+}
+
+
+/* =========================
+   رفض الطلب
+========================= */
+
+async function rejectRequest(requestId) {
+
+  const {
+    error
+  } = await db
+    .from("friend_requests")
+    .update({
+      status: "rejected"
+    })
+    .eq("id", requestId);
+
+
+  if (error) {
+
+    console.error(error);
+
+    showMessage(
+      "تعذر رفض الطلب.",
+      true
+    );
+
+    return;
+  }
+
+
+  showMessage(
+    "تم رفض الطلب."
+  );
+
+  await loadPeople();
+
+}
+
+
+/* =========================
+   طلبات الصداقة
+========================= */
+
+async function showRequests() {
+
+  document
+    .getElementById("peopleTab")
+    .classList.remove("active");
+
+  document
+    .getElementById("requestsTab")
+    .classList.add("active");
+
+
+  const container =
+    document.getElementById("people");
+
+
+  container.innerHTML =
+    '<div class="empty">جاري تحميل الطلبات...</div>';
+
+
+  const {
+    data: requests,
+    error
+  } = await db
+    .from("friend_requests")
+    .select("*")
+    .eq("receiver_id", currentUser.id)
+    .eq("status", "pending");
+
+
+  if (error) {
+
+    console.error(error);
+
+    container.innerHTML =
+      '<div class="empty error">حدث خطأ أثناء تحميل الطلبات.</div>';
+
+    return;
+  }
+
+
+  if (!requests || requests.length === 0) {
+
+    container.innerHTML =
+      '<div class="empty">لا توجد طلبات صداقة حاليًا 🤍</div>';
+
+    return;
+  }
+
+
+  const ids =
+    requests.map(r => r.sender_id);
+
+
+  const {
+    data: profiles
+  } = await db
+    .from("profiles")
+    .select("id, full_name, avatar_url")
+    .in("id", ids);
+
+
+  container.innerHTML =
+    profiles.map(profile => {
+
+      const request =
+        requests.find(
+          r => r.sender_id === profile.id
+        );
+
+
+      const avatar =
+        profile.avatar_url ||
+        "https://via.placeholder.com/90?text=👤";
+
+
+      return `
+
+        <div class="person">
+
+          <img
+            class="avatar"
+            src="${avatar}"
+            alt="صورة المستخدم"
+          >
+
+          <div class="name">
+            ${escapeHtml(
+              profile.full_name || "مستخدم"
+            )}
+          </div>
+
+          <div class="status">
+            يريد إضافتك كصديق 🤝
+          </div>
+
+          <button
+            class="action accept"
+            onclick="acceptRequest('${request.id}')">
+            ✅ قبول
+          </button>
+
+          <button
+            class="action reject"
+            onclick="rejectRequest('${request.id}')">
+            ❌ رفض
+          </button>
+
+        </div>
+
+      `;
+
+    }).join("");
+
+}
+
+
+/* =========================
+   رجوع للأشخاص
+========================= */
+
+async function showPeople() {
+
+  document
+    .getElementById("requestsTab")
+    .classList.remove("active");
+
+  document
+    .getElementById("peopleTab")
+    .classList.add("active");
+
+  await loadPeople();
+
+}
+
+
+/* =========================
+   فتح الدردشة
+========================= */
+
+function openChat(userId) {
+
+  window.location.href =
+    "chat.html?user=" +
+    encodeURIComponent(userId);
+
+}
+
+
+/* =========================
+   الرسائل
+========================= */
+
+function showMessage(text, error = false) {
+
+  const message =
+    document.getElementById("message");
+
+  message.textContent = text;
+
+  message.className =
+    error
+      ? "message error"
+      : "message";
+
+  setTimeout(() => {
+
+    message.textContent = "";
+
+  }, 3000);
+
+}
+
+
+/* =========================
+   حماية النص
+========================= */
+
+function escapeHtml(text) {
+
+  const div =
+    document.createElement("div");
+
+  div.textContent = text;
+
+  return div.innerHTML;
+
+}
+
+
+/* =========================
+   تشغيل
+========================= */
+
+init();
+
+</script>
+
+</body>
+</html>

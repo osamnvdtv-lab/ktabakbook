@@ -1,0 +1,4342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>كتابك | منصة الكتب العربية</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+:root{
+--primary:#635bff;
+--primary-dark:#4b44d6;
+--secondary:#8b5cf6;
+--dark:#171522;
+--text:#252331;
+--muted:#777383;
+--bg:#f6f5fa;
+--white:#fff;
+--card:#fff;
+--border:#e8e6ef;
+--success:#16a05d;
+--danger:#dc3545;
+--shadow:0 12px 35px rgba(40,30,80,.08);
+}
+
+body{
+font-family:Arial,Tahoma,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.7;
+}
+
+body.dark{
+--bg:#0f0e15;
+--text:#f5f3fa;
+--card:#191822;
+--border:#302e3c;
+--muted:#aaa6b5;
+}
+
+button,input,select{
+font:inherit;
+}
+
+button{
+cursor:pointer;
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+/* HEADER */
+
+header{
+position:sticky;
+top:0;
+z-index:100;
+background:rgba(255,255,255,.95);
+backdrop-filter:blur(15px);
+border-bottom:1px solid var(--border);
+}
+
+body.dark header{
+background:rgba(18,17,25,.95);
+}
+
+.navbar{
+max-width:1250px;
+height:72px;
+margin:auto;
+padding:0 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.logo{
+color:var(--primary);
+font-size:24px;
+font-weight:900;
+}
+
+.nav-links{
+display:flex;
+gap:20px;
+color:var(--muted);
+font-size:14px;
+}
+
+.nav-links a:hover{
+color:var(--primary);
+}
+
+.nav-actions{
+display:flex;
+gap:8px;
+align-items:center;
+}
+
+.login-btn,
+.signup-btn{
+border:1px solid var(--border);
+background:var(--card);
+color:var(--text);
+border-radius:10px;
+padding:9px 14px;
+}
+
+.signup-btn{
+background:var(--primary);
+color:#fff;
+border-color:var(--primary);
+}
+
+.profile-area{
+display:none;
+position:relative;
+}
+
+.profile-button{
+border:0;
+background:transparent;
+display:flex;
+align-items:center;
+gap:8px;
+color:var(--text);
+}
+
+.profile-avatar{
+width:43px;
+height:43px;
+border-radius:50%;
+border:2px solid var(--primary);
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+background:#eee;
+color:var(--primary);
+font-weight:bold;
+}
+
+.profile-avatar img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.profile-menu{
+display:none;
+position:absolute;
+top:55px;
+left:0;
+width:250px;
+background:var(--card);
+border:1px solid var(--border);
+border-radius:16px;
+padding:10px;
+box-shadow:0 18px 50px rgba(0,0,0,.2);
+}
+
+.profile-menu.show{
+display:block;
+}
+
+.profile-header{
+padding:12px;
+border-bottom:1px solid var(--border);
+margin-bottom:6px;
+}
+
+.active-today{
+display:block;
+color:var(--success);
+font-size:12px;
+}
+
+.menu-item{
+width:100%;
+padding:11px;
+border:0;
+background:transparent;
+color:var(--text);
+text-align:right;
+border-radius:9px;
+}
+
+.menu-item:hover{
+background:rgba(99,91,255,.1);
+color:var(--primary);
+}
+
+.logout-item{
+color:var(--danger);
+}
+
+/* MAINTENANCE */
+
+.maintenance-notice{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.72);
+backdrop-filter:blur(6px);
+z-index:9999;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.maintenance-box{
+width:100%;
+max-width:480px;
+background:var(--card);
+color:var(--text);
+border:1px solid var(--border);
+border-radius:24px;
+padding:35px 25px;
+text-align:center;
+box-shadow:0 25px 80px rgba(0,0,0,.35);
+}
+
+.maintenance-icon{
+font-size:55px;
+margin-bottom:10px;
+}
+
+.maintenance-box h2{
+margin-bottom:10px;
+}
+
+.maintenance-box p{
+color:var(--muted);
+font-size:15px;
+margin-bottom:22px;
+}
+
+.maintenance-box button{
+border:0;
+background:var(--primary);
+color:#fff;
+padding:12px 22px;
+border-radius:11px;
+font-weight:bold;
+}
+
+/* HERO */
+
+.hero{
+max-width:1250px;
+margin:30px auto 0;
+padding:0 20px;
+}
+
+.hero-box{
+min-height:430px;
+border-radius:28px;
+padding:60px;
+color:#fff;
+position:relative;
+overflow:hidden;
+background:
+radial-gradient(circle at 90% 20%,rgba(255,255,255,.2),transparent 25%),
+linear-gradient(135deg,#201b38,#635bff 55%,#8b5cf6);
+}
+
+.hero-content{
+max-width:650px;
+position:relative;
+z-index:2;
+}
+
+.badge{
+display:inline-block;
+background:rgba(255,255,255,.13);
+border:1px solid rgba(255,255,255,.2);
+padding:6px 13px;
+border-radius:30px;
+font-size:13px;
+margin-bottom:18px;
+}
+
+.hero h1{
+font-size:clamp(36px,5vw,60px);
+line-height:1.2;
+margin-bottom:17px;
+}
+
+.hero p{
+font-size:18px;
+color:rgba(255,255,255,.86);
+margin-bottom:28px;
+}
+
+.hero-buttons{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.primary-btn,
+.secondary-btn{
+padding:13px 21px;
+border-radius:11px;
+font-weight:bold;
+}
+
+.primary-btn{
+background:#fff;
+color:var(--primary);
+border:0;
+}
+
+.secondary-btn{
+background:rgba(255,255,255,.12);
+color:#fff;
+border:1px solid rgba(255,255,255,.2);
+}
+
+.hero-books{
+position:absolute;
+left:55px;
+bottom:30px;
+display:flex;
+gap:10px;
+transform:rotate(-5deg);
+opacity:.9;
+}
+
+.mini-book{
+width:105px;
+height:165px;
+border-radius:8px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:42px;
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+.mini-book:nth-child(1){
+background:#f5d0a9;
+}
+
+.mini-book:nth-child(2){
+height:205px;
+background:#c9d9ff;
+}
+
+.mini-book:nth-child(3){
+background:#d9f0c7;
+}
+
+/* SEARCH */
+
+.search-area{
+max-width:900px;
+margin:-28px auto 0;
+padding:0 20px;
+position:relative;
+z-index:5;
+}
+
+.search-box{
+background:var(--card);
+border:1px solid var(--border);
+box-shadow:var(--shadow);
+border-radius:17px;
+padding:8px;
+display:flex;
+gap:8px;
+}
+
+.search-box input{
+flex:1;
+border:0;
+outline:0;
+background:transparent;
+color:var(--text);
+padding:14px;
+}
+
+.search-box button{
+border:0;
+background:var(--primary);
+color:#fff;
+padding:0 24px;
+border-radius:11px;
+}
+
+/* CONTAINER */
+
+.container{
+max-width:1250px;
+margin:auto;
+padding:0 20px;
+}
+
+section{
+margin-top:65px;
+}
+
+.section-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:22px;
+}
+
+.section-head h2{
+font-size:27px;
+}
+
+.section-head a{
+color:var(--primary);
+font-size:14px;
+font-weight:bold;
+}
+
+/* CATEGORIES */
+
+.categories{
+display:grid;
+grid-template-columns:repeat(6,1fr);
+gap:14px;
+}
+
+.category{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:15px;
+padding:22px 10px;
+text-align:center;
+cursor:pointer;
+transition:.2s;
+}
+
+.category:hover{
+transform:translateY(-3px);
+box-shadow:var(--shadow);
+}
+
+.category-icon{
+font-size:30px;
+margin-bottom:7px;
+}
+
+/* BOOKS */
+
+.books{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.book-card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:17px;
+overflow:hidden;
+transition:.2s;
+}
+
+.book-card:hover{
+transform:translateY(-4px);
+box-shadow:var(--shadow);
+}
+
+.book-cover{
+height:250px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:55px;
+overflow:hidden;
+}
+
+.book-cover img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.book-cover-placeholder{
+width:100%;
+height:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:55px;
+}
+
+.cover-1{
+background:linear-gradient(145deg,#e9d5ff,#c4b5fd);
+}
+
+.cover-2{
+background:linear-gradient(145deg,#bfdbfe,#93c5fd);
+}
+
+.cover-3{
+background:linear-gradient(145deg,#bbf7d0,#86efac);
+}
+
+.cover-4{
+background:linear-gradient(145deg,#fed7aa,#fdba74);
+}
+
+.book-info{
+padding:16px;
+}
+
+.book-title{
+font-weight:bold;
+font-size:17px;
+margin-bottom:3px;
+}
+
+.author{
+color:var(--muted);
+font-size:13px;
+margin-bottom:11px;
+}
+
+.book-bottom{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:7px;
+}
+
+.price{
+color:var(--primary);
+font-weight:bold;
+}
+
+.free{
+color:var(--success);
+}
+
+.buy-book{
+border:0;
+background:var(--primary);
+color:#fff;
+padding:8px 12px;
+border-radius:9px;
+}
+
+.buy-book:hover{
+background:var(--primary-dark);
+}
+
+.empty-books{
+color:var(--muted);
+text-align:center;
+padding:20px;
+}
+
+/* COMMUNITY */
+
+.social-grid,
+.ranking-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+}
+
+.social-card,
+.ranking-card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:17px;
+padding:22px;
+}
+
+.social-card p{
+color:var(--muted);
+font-size:14px;
+}
+
+.social-btn,
+.admin-action{
+margin-top:15px;
+border:0;
+background:var(--primary);
+color:#fff;
+padding:10px 15px;
+border-radius:10px;
+}
+
+/* RANKING */
+
+.ranking-item{
+display:flex;
+align-items:center;
+gap:12px;
+padding:11px 0;
+border-bottom:1px solid var(--border);
+}
+
+.ranking-item:last-child{
+border-bottom:0;
+}
+
+.rank-number{
+width:30px;
+height:30px;
+border-radius:50%;
+background:rgba(99,91,255,.12);
+color:var(--primary);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+}
+
+.rank-info{
+flex:1;
+}
+
+.rank-info strong{
+display:block;
+}
+
+.rank-info small{
+color:var(--muted);
+}
+
+/* VIDEO */
+
+.video-under-construction{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:20px;
+padding:45px 25px;
+text-align:center;
+box-shadow:var(--shadow);
+}
+
+.video-icon{
+font-size:60px;
+margin-bottom:10px;
+}
+
+.video-under-construction h3{
+font-size:22px;
+margin-bottom:8px;
+}
+
+.video-under-construction p{
+color:var(--muted);
+max-width:600px;
+margin:0 auto 18px;
+}
+
+.video-under-construction span{
+display:inline-block;
+background:rgba(99,91,255,.1);
+color:var(--primary);
+padding:7px 15px;
+border-radius:20px;
+font-weight:bold;
+}
+
+/* AUTHOR CTA */
+
+.author-cta{
+background:#171522;
+color:#fff;
+border-radius:24px;
+padding:45px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:25px;
+}
+
+.author-cta p{
+color:#bdb9c7;
+max-width:650px;
+}
+
+.author-cta button{
+border:0;
+background:var(--primary);
+color:#fff;
+padding:13px 22px;
+border-radius:11px;
+}
+
+/* WHATSAPP */
+
+.whatsapp-btn{
+display:inline-block;
+margin-top:15px;
+background:#25D366;
+color:#fff;
+padding:11px 18px;
+border-radius:10px;
+font-weight:bold;
+}
+
+/* FOOTER */
+
+footer{
+margin-top:75px;
+background:#111016;
+color:#fff;
+padding:55px 20px 25px;
+}
+
+.footer-grid{
+max-width:1250px;
+margin:auto;
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:35px;
+}
+
+.footer-brand h2{
+color:#a99dff;
+}
+
+.footer-brand p,
+footer li{
+color:#aaa6b4;
+font-size:14px;
+}
+
+footer ul{
+list-style:none;
+}
+
+footer li{
+margin-bottom:8px;
+}
+
+.copyright{
+max-width:1250px;
+margin:40px auto 0;
+padding-top:18px;
+border-top:1px solid #292630;
+color:#85818c;
+font-size:13px;
+}
+
+/* MODALS */
+
+.modal-overlay{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.65);
+z-index:1000;
+padding:20px;
+overflow:auto;
+}
+
+.modal-overlay.show{
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.modal{
+width:100%;
+max-width:550px;
+background:var(--card);
+color:var(--text);
+border-radius:22px;
+padding:25px;
+box-shadow:0 25px 70px rgba(0,0,0,.35);
+}
+
+.modal-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid var(--border);
+padding-bottom:15px;
+margin-bottom:18px;
+}
+
+.close-btn{
+border:0;
+width:38px;
+height:38px;
+border-radius:50%;
+background:rgba(99,91,255,.1);
+color:var(--primary);
+font-size:20px;
+}
+
+.form-group{
+margin-bottom:15px;
+}
+
+.form-group label{
+display:block;
+font-weight:bold;
+margin-bottom:6px;
+}
+
+.form-input,
+.form-select{
+width:100%;
+padding:12px;
+border:1px solid var(--border);
+border-radius:10px;
+background:var(--card);
+color:var(--text);
+outline:none;
+}
+
+.form-input:focus,
+.form-select:focus{
+border-color:var(--primary);
+}
+
+.phone-row{
+display:grid;
+grid-template-columns:150px 1fr;
+gap:8px;
+}
+
+.submit-btn{
+width:100%;
+border:0;
+background:var(--primary);
+color:#fff;
+padding:13px;
+border-radius:11px;
+font-weight:bold;
+}
+
+.message{
+margin-top:12px;
+font-weight:bold;
+text-align:center;
+}
+
+.author-code-box{
+background:rgba(99,91,255,.1);
+border:1px solid rgba(99,91,255,.2);
+border-radius:13px;
+padding:15px;
+margin-top:15px;
+text-align:center;
+}
+
+.author-code{
+font-size:24px;
+font-weight:900;
+color:var(--primary);
+letter-spacing:2px;
+direction:ltr;
+display:block;
+}
+
+.settings-section{
+padding:18px 0;
+border-bottom:1px solid var(--border);
+}
+
+.settings-section:last-child{
+border-bottom:0;
+}
+
+.settings-section h3{
+margin-bottom:10px;
+}
+
+.theme-buttons{
+display:flex;
+gap:10px;
+}
+
+.theme-btn{
+flex:1;
+padding:11px;
+border:1px solid var(--border);
+background:transparent;
+color:var(--text);
+border-radius:10px;
+}
+
+.theme-btn.active{
+background:var(--primary);
+color:#fff;
+}
+
+.my-books{
+display:grid;
+gap:8px;
+}
+
+.my-book{
+padding:11px;
+border-radius:9px;
+background:rgba(99,91,255,.08);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+
+.saved-book-info{
+flex:1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px){
+
+.nav-links{
+display:none;
+}
+
+.categories{
+grid-template-columns:repeat(3,1fr);
+}
+
+.books{
+grid-template-columns:repeat(2,1fr);
+}
+
+.social-grid,
+.ranking-grid{
+grid-template-columns:1fr;
+}
+
+.footer-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:600px){
+
+.navbar{
+height:64px;
+}
+
+.logo{
+font-size:20px;
+}
+
+.hero{
+margin-top:15px;
+}
+
+.hero-box{
+padding:38px 23px;
+min-height:510px;
+border-radius:20px;
+}
+
+.hero h1{
+font-size:34px;
+}
+
+.hero p{
+font-size:15px;
+}
+
+.hero-books{
+left:10px;
+opacity:.25;
+}
+
+.search-box{
+flex-direction:column;
+}
+
+.search-box button{
+padding:12px;
+}
+
+.categories{
+grid-template-columns:repeat(2,1fr);
+}
+
+.books{
+grid-template-columns:1fr 1fr;
+gap:11px;
+}
+
+.book-cover{
+height:180px;
+}
+
+.book-info{
+padding:11px;
+}
+
+.book-title{
+font-size:14px;
+}
+
+.book-bottom{
+flex-direction:column;
+align-items:stretch;
+}
+
+.buy-book{
+width:100%;
+}
+
+.author-cta{
+padding:30px 20px;
+flex-direction:column;
+align-items:flex-start;
+}
+
+.footer-grid{
+grid-template-columns:1fr;
+}
+
+.phone-row{
+grid-template-columns:1fr;
+}
+
+.profile-menu{
+left:-70px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =========================================
+     MAINTENANCE NOTICE
+========================================= -->
+
+<div id="maintenanceNotice" class="maintenance-notice">
+
+<div class="maintenance-box">
+
+<div class="maintenance-icon">
+🚧
+</div>
+
+<h2>
+الموقع تحت التعديل والتطوير
+</h2>
+
+<p>
+نعمل حاليًا على تطوير وتحسين منصة «كتابك» وإضافة مميزات جديدة لتحسين تجربة القراءة.
+</p>
+
+<button id="closeMaintenance">
+فهمت، متابعة الموقع
+</button>
+
+</div>
+
+</div>
+
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header>
+
+<div class="navbar">
+
+<a href="index.html" class="logo">
+📚 كتابك
+</a>
+
+<nav class="nav-links">
+
+<a href="index.html">
+الرئيسية
+</a>
+
+<a href="book.html">
+اكتشف الكتب
+</a>
+
+<a href="#categories">
+التصنيفات
+</a>
+
+<a href="#videos">
+الفيديوهات
+</a>
+
+<a href="#friends">
+الأصدقاء
+</a>
+
+</nav>
+
+
+<div class="nav-actions">
+
+<button class="login-btn">
+تسجيل الدخول
+</button>
+
+<button class="signup-btn">
+إنشاء حساب
+</button>
+
+
+<div class="profile-area" id="profileArea">
+
+<button class="profile-button" id="profileButton">
+
+<div class="profile-avatar" id="profileAvatar">
+👤
+</div>
+
+<span id="profileName">
+المستخدم
+</span>
+
+</button>
+
+
+<div class="profile-menu" id="profileMenu">
+
+<div class="profile-header">
+
+<strong id="menuName">
+المستخدم
+</strong>
+
+<span class="active-today">
+● نشط اليوم
+</span>
+
+</div>
+
+
+<button class="menu-item" id="settingsButton">
+⚙️ الإعدادات
+</button>
+
+
+<button class="menu-item" id="myBooksButton">
+📚 كتبي
+</button>
+
+
+<button class="menu-item" id="authorRoomButton">
+✍️ غرفة المؤلف
+</button>
+
+
+<button class="menu-item logout-item" id="logoutButton">
+🚪 تسجيل الخروج
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- =========================================
+     MAIN
+========================================= -->
+
+<main>
+
+
+<section class="hero">
+
+<div class="hero-box">
+
+<div class="hero-content">
+
+<span class="badge">
+✨ منصة عربية للقراء والكتّاب
+</span>
+
+<h1>
+كتابك القادم
+<br>
+في انتظارك
+</h1>
+
+<p>
+اكتشف الكتب العربية، تابع الكتّاب،
+وتعرّف على قراء جدد في مكان واحد.
+</p>
+
+
+<div class="hero-buttons">
+
+<button class="primary-btn" id="discoverBtn">
+📚 اكتشف الكتب
+</button>
+
+<button class="secondary-btn" id="freeBtn">
+🆓 الكتب المجانية
+</button>
+
+</div>
+
+</div>
+
+
+<div class="hero-books">
+
+<div class="mini-book">
+📕
+</div>
+
+<div class="mini-book">
+📘
+</div>
+
+<div class="mini-book">
+📗
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<div class="search-area">
+
+<div class="search-box">
+
+<input
+id="searchInput"
+type="text"
+placeholder="ابحث عن كتاب، مؤلف، أو تصنيف..."
+>
+
+<button id="searchBtn">
+🔎 بحث
+</button>
+
+</div>
+
+</div>
+
+
+<div class="container">
+
+
+<!-- CATEGORIES -->
+
+<section id="categories">
+
+<div class="section-head">
+
+<h2>
+استكشف التصنيفات
+</h2>
+
+<a href="book.html">
+عرض الكل ←
+</a>
+
+</div>
+
+
+<div class="categories">
+
+<div class="category">
+<div class="category-icon">📖</div>
+<span>روايات</span>
+</div>
+
+<div class="category">
+<div class="category-icon">👻</div>
+<span>رعب</span>
+</div>
+
+<div class="category">
+<div class="category-icon">🪄</div>
+<span>خيال</span>
+</div>
+
+<div class="category">
+<div class="category-icon">🧠</div>
+<span>تطوير الذات</span>
+</div>
+
+<div class="category">
+<div class="category-icon">💻</div>
+<span>التقنية</span>
+</div>
+
+<div class="category">
+<div class="category-icon">🎓</div>
+<span>التعليم</span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- LATEST BOOKS -->
+
+<section>
+
+<div class="section-head">
+
+<h2>
+🔥 أحدث الكتب
+</h2>
+
+<a href="book.html">
+عرض الكل ←
+</a>
+
+</div>
+
+
+<div class="books" id="latestBooks">
+
+<div class="empty-books">
+جاري تحميل الكتب...
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FREE BOOKS -->
+
+<section>
+
+<div class="section-head">
+
+<h2>
+🆓 كتب مجانية
+</h2>
+
+<a href="library.html">
+عرض الكل ←
+</a>
+
+</div>
+
+
+<div class="books" id="freeBooks">
+
+<div class="empty-books">
+جاري التحميل...
+</div>
+
+</div>
+
+</section>
+
+
+<!-- COMMUNITY -->
+
+<section id="friends">
+
+<div class="section-head">
+
+<h2>
+👥 مجتمع كتابك
+</h2>
+
+</div>
+
+
+<div class="social-grid">
+
+
+<div class="social-card">
+
+<h3>
+👥 الأصدقاء
+</h3>
+
+<p>
+تعرّف على القراء والكتّاب وتابع الأشخاص الذين تهتم بمحتواهم.
+</p>
+
+<button
+class="social-btn"
+onclick="location.href='friends.html'"
+>
+عرض الأصدقاء
+</button>
+
+</div>
+
+
+<div class="social-card">
+
+<h3>
+👤 المستخدمون
+</h3>
+
+<p>
+استكشف المستخدمين المسجلين على المنصة.
+</p>
+
+<button
+class="social-btn"
+onclick="location.href='users.html'"
+>
+عرض المستخدمين
+</button>
+
+</div>
+
+
+<div class="social-card">
+
+<h3>
+✍️ المؤلفون
+</h3>
+
+<p>
+اكتشف المؤلفين الذين ينشرون كتبًا جديدة.
+</p>
+
+<button
+class="social-btn"
+onclick="location.href='authors.html'"
+>
+اكتشف المؤلفين
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- STATISTICS -->
+
+<section>
+
+<div class="section-head">
+
+<h2>
+🏆 إحصائيات المنصة
+</h2>
+
+</div>
+
+
+<div class="ranking-grid">
+
+
+<div class="ranking-card">
+
+<h3>
+📚 الأكثر نشرًا
+</h3>
+
+<div id="topPublishers">
+
+<div class="empty-books">
+جاري التحميل...
+</div>
+
+</div>
+
+</div>
+
+
+<div class="ranking-card">
+
+<h3>
+💰 الأكثر ربحًا
+</h3>
+
+<div id="topEarners">
+
+<div class="empty-books">
+لا توجد مبيعات حتى الآن.
+</div>
+
+</div>
+
+</div>
+
+
+<div class="ranking-card">
+
+<h3>
+🔥 أحدث الكتب
+</h3>
+
+<div id="topBooks">
+
+<div class="empty-books">
+جاري التحميل...
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- VIDEOS -->
+
+<section id="videos">
+
+<div class="section-head">
+
+<h2>
+🎬 الفيديوهات
+</h2>
+
+</div>
+
+
+<div class="video-under-construction">
+
+<div class="video-icon">
+🎬
+</div>
+
+<h3>
+قسم الفيديوهات تحت التعديل
+</h3>
+
+<p>
+نعمل حاليًا على تجهيز قسم الفيديوهات لإضافة محتوى مفيد ومميز للقراء.
+</p>
+
+<span>
+🚧 قريبًا
+</span>
+
+</div>
+
+</section>
+
+
+<!-- AUTHOR -->
+
+<section>
+
+<div class="author-cta">
+
+<div>
+
+<h2>
+هل أنت مؤلف؟
+</h2>
+
+<p>
+انضم إلى مجتمع المؤلفين في كتابك،
+وانشر كتبك ووصل إلى قراء جدد.
+</p>
+
+</div>
+
+
+<button id="authorBtn">
+✍️ انضم كمؤلف
+</button>
+
+</div>
+
+</section>
+
+
+</div>
+
+</main>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer>
+
+<div class="footer-grid">
+
+
+<div class="footer-brand">
+
+<h2>
+📚 كتابك
+</h2>
+
+<p>
+منصة عربية تجمع القراء والكتّاب في مكان واحد.
+</p>
+
+<br>
+
+<p>
+هذا الموقع تابع لـ
+<strong>
+عثمان أحمد عثمان عبدالرحيم
+</strong>
+</p>
+
+
+<a
+href="https://wa.me/201064665780?text=السلام%20عليكم،%20أريد%20التواصل%20مع%20كتابك"
+target="_blank"
+rel="noopener noreferrer"
+class="whatsapp-btn"
+>
+💬 تواصل معنا عبر واتساب
+</a>
+
+</div>
+
+
+<div>
+
+<h3>
+كتابك
+</h3>
+
+<ul>
+
+<li>
+من نحن
+</li>
+
+<li>
+تواصل معنا
+</li>
+
+<li>
+الأسئلة الشائعة
+</li>
+
+</ul>
+
+</div>
+
+
+<div>
+
+<h3>
+للقراء
+</h3>
+
+<ul>
+
+<li>
+اكتشف الكتب
+</li>
+
+<li>
+الكتب المجانية
+</li>
+
+<li>
+مكتبتي
+</li>
+
+<li>
+الأصدقاء
+</li>
+
+</ul>
+
+</div>
+
+
+<div>
+
+<h3>
+للمؤلفين
+</h3>
+
+<ul>
+
+<li>
+انضم كمؤلف
+</li>
+
+<li>
+انشر كتابك
+</li>
+
+<li>
+الأرباح
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+
+<div class="copyright">
+
+© 2026 كتابك — جميع الحقوق محفوظة
+
+<br>
+
+هذا الموقع تابع لـ عثمان أحمد عثمان عبدالرحيم
+
+</div>
+
+</footer>
+
+
+<!-- =========================================
+     AUTHOR MODAL
+========================================= -->
+
+<div class="modal-overlay" id="authorModal">
+
+<div class="modal">
+
+<div class="modal-top">
+
+<h2>
+✍️ الانضمام كمؤلف
+</h2>
+
+<button class="close-btn" id="closeAuthorModal">
+×
+</button>
+
+</div>
+
+
+<p style="color:var(--muted);margin-bottom:18px">
+
+املأ البيانات التالية لفتح حساب المؤلف.
+
+</p>
+
+
+<div class="form-group">
+
+<label>
+الاسم الكامل
+</label>
+
+<input
+class="form-input"
+id="fullName"
+type="text"
+placeholder="اكتب اسمك الكامل"
+>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+مجال الكتب
+</label>
+
+<select class="form-select" id="category">
+
+<option value="">
+اختر المجال
+</option>
+
+<option value="روايات">
+📖 روايات
+</option>
+
+<option value="رعب">
+👻 رعب
+</option>
+
+<option value="خيال">
+🪄 خيال
+</option>
+
+<option value="تطوير الذات">
+🧠 تطوير الذات
+</option>
+
+<option value="التقنية">
+💻 التقنية
+</option>
+
+<option value="التعليم">
+🎓 التعليم
+</option>
+
+<option value="ثقافة">
+🌍 ثقافة
+</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+سنة الميلاد
+</label>
+
+<input
+class="form-input"
+id="birthYear"
+type="number"
+min="1900"
+max="2012"
+placeholder="مثال: 2000"
+>
+
+<small style="color:var(--muted)">
+يجب أن تكون سنة الميلاد 2012 أو أقل.
+</small>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+البلد
+</label>
+
+<select class="form-select" id="country">
+
+<option value="">
+اختر البلد
+</option>
+
+<option value="مصر">🇪🇬 مصر</option>
+<option value="السعودية">🇸🇦 السعودية</option>
+<option value="الإمارات">🇦🇪 الإمارات</option>
+<option value="الكويت">🇰🇼 الكويت</option>
+<option value="قطر">🇶🇦 قطر</option>
+<option value="البحرين">🇧🇭 البحرين</option>
+<option value="عمان">🇴🇲 عمان</option>
+<option value="الأردن">🇯🇴 الأردن</option>
+<option value="العراق">🇮🇶 العراق</option>
+<option value="فلسطين">🇵🇸 فلسطين</option>
+<option value="لبنان">🇱🇧 لبنان</option>
+<option value="سوريا">🇸🇾 سوريا</option>
+<option value="اليمن">🇾🇪 اليمن</option>
+<option value="المغرب">🇲🇦 المغرب</option>
+<option value="الجزائر">🇩🇿 الجزائر</option>
+<option value="تونس">🇹🇳 تونس</option>
+<option value="ليبيا">🇱🇾 ليبيا</option>
+<option value="السودان">🇸🇩 السودان</option>
+<option value="موريتانيا">🇲🇷 موريتانيا</option>
+<option value="الصومال">🇸🇴 الصومال</option>
+<option value="جيبوتي">🇩🇯 جيبوتي</option>
+<option value="جزر القمر">🇰🇲 جزر القمر</option>
+<option value="أخرى">🌍 أخرى</option>
+
+</select>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+رقم الهاتف
+</label>
+
+
+<div class="phone-row">
+
+<select class="form-select" id="countryCode">
+
+<option value="+20">
+🇪🇬 +20
+</option>
+
+<option value="+966">
+🇸🇦 +966
+</option>
+
+<option value="+971">
+🇦🇪 +971
+</option>
+
+<option value="+965">
+🇰🇼 +965
+</option>
+
+<option value="+974">
+🇶🇦 +974
+</option>
+
+<option value="+973">
+🇧🇭 +973
+</option>
+
+<option value="+968">
+🇴🇲 +968
+</option>
+
+<option value="+962">
+🇯🇴 +962
+</option>
+
+<option value="+964">
+🇮🇶 +964
+</option>
+
+<option value="+970">
+🇵🇸 +970
+</option>
+
+<option value="+961">
+🇱🇧 +961
+</option>
+
+<option value="+963">
+🇸🇾 +963
+</option>
+
+<option value="+967">
+🇾🇪 +967
+</option>
+
+<option value="+212">
+🇲🇦 +212
+</option>
+
+<option value="+213">
+🇩🇿 +213
+</option>
+
+<option value="+216">
+🇹🇳 +216
+</option>
+
+<option value="+218">
+🇱🇾 +218
+</option>
+
+<option value="+249">
+🇸🇩 +249
+</option>
+
+</select>
+
+
+<input
+class="form-input"
+id="phone"
+type="tel"
+placeholder="رقم الهاتف"
+>
+
+</div>
+
+</div>
+
+
+<button
+class="submit-btn"
+id="registerAuthorBtn"
+>
+✅ تسجيل كمؤلف
+</button>
+
+
+<div
+class="message"
+id="authorMessage"
+></div>
+
+</div>
+
+</div>
+
+
+<!-- =========================================
+     SETTINGS MODAL
+========================================= -->
+
+<div class="modal-overlay" id="settingsModal">
+
+<div class="modal">
+
+<div class="modal-top">
+
+<h2>
+⚙️ الإعدادات
+</h2>
+
+<button class="close-btn" id="closeSettings">
+×
+</button>
+
+</div>
+
+
+<div class="settings-section">
+
+<h3>
+🎨 شكل الموقع
+</h3>
+
+
+<div class="theme-buttons">
+
+<button
+class="theme-btn"
+id="lightTheme"
+>
+☀️ الوضع الفاتح
+</button>
+
+
+<button
+class="theme-btn"
+id="darkTheme"
+>
+🌙 الوضع الداكن
+</button>
+
+</div>
+
+</div>
+
+
+<div class="settings-section">
+
+<h3>
+👤 تغيير الاسم
+</h3>
+
+
+<input
+class="form-input"
+id="newName"
+type="text"
+placeholder="الاسم الجديد"
+>
+
+
+<button
+class="social-btn"
+id="saveName"
+>
+حفظ الاسم
+</button>
+
+</div>
+
+
+<div class="settings-section">
+
+<h3>
+🔐 تغيير كلمة السر
+</h3>
+
+
+<input
+class="form-input"
+id="newPassword"
+type="password"
+placeholder="كلمة السر الجديدة"
+>
+
+
+<button
+class="social-btn"
+id="savePassword"
+>
+تغيير كلمة السر
+</button>
+
+</div>
+
+
+<div class="settings-section">
+
+<h3>
+✍️ غرفة المؤلف
+</h3>
+
+
+<div id="authorRoom">
+
+<div class="empty-books">
+جاري التحقق...
+</div>
+
+</div>
+
+</div>
+
+
+<div class="settings-section">
+
+<h3>
+📚 كتبك المنشورة
+</h3>
+
+
+<div id="myBooks">
+
+<div class="empty-books">
+جاري التحميل...
+</div>
+
+</div>
+
+</div>
+
+
+<div
+class="message"
+id="settingsMessage"
+></div>
+
+</div>
+
+</div>
+
+
+<!-- =========================================
+     MY BOOKS MODAL
+========================================= -->
+
+<div class="modal-overlay" id="myBooksModal">
+
+<div class="modal">
+
+<div class="modal-top">
+
+<h2>
+📚 كتبي
+</h2>
+
+<button class="close-btn" id="closeMyBooks">
+×
+</button>
+
+</div>
+
+
+<p style="color:var(--muted);margin-bottom:15px">
+
+هنا ستجد الكتب التي حفظتها للقراءة لاحقًا.
+
+</p>
+
+
+<div id="savedBooksList" class="my-books">
+
+<div class="empty-books">
+جاري تحميل كتبك...
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+
+/* =========================
+   SUPABASE
+========================= */
+
+const SUPABASE_URL =
+"https://lzxycymwqqbfxbhxzsua.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_lWK8vtMhmbQYil2j5-mNDQ_ilQfj4KR";
+
+const db =
+window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_PUBLISHABLE_KEY
+);
+
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const loginBtn =
+document.querySelector(".login-btn");
+
+const signupBtn =
+document.querySelector(".signup-btn");
+
+const profileArea =
+document.getElementById("profileArea");
+
+const profileButton =
+document.getElementById("profileButton");
+
+const profileMenu =
+document.getElementById("profileMenu");
+
+const profileName =
+document.getElementById("profileName");
+
+const menuName =
+document.getElementById("menuName");
+
+const profileAvatar =
+document.getElementById("profileAvatar");
+
+const logoutButton =
+document.getElementById("logoutButton");
+
+const settingsButton =
+document.getElementById("settingsButton");
+
+const settingsModal =
+document.getElementById("settingsModal");
+
+const authorModal =
+document.getElementById("authorModal");
+
+const authorMessage =
+document.getElementById("authorMessage");
+
+const settingsMessage =
+document.getElementById("settingsMessage");
+
+const myBooksButton =
+document.getElementById("myBooksButton");
+
+const myBooksModal =
+document.getElementById("myBooksModal");
+
+const savedBooksList =
+document.getElementById("savedBooksList");
+
+
+/* =========================
+   MAINTENANCE
+========================= */
+
+const maintenanceNotice =
+document.getElementById("maintenanceNotice");
+
+const closeMaintenance =
+document.getElementById("closeMaintenance");
+
+
+closeMaintenance.onclick =
+function(){
+
+maintenanceNotice.style.display="none";
+
+};
+
+
+/* =========================
+   THEME
+========================= */
+
+function loadTheme(){
+
+const theme =
+localStorage.getItem("ketabak_theme");
+
+if(theme === "dark"){
+
+document.body.classList.add("dark");
+
+}
+
+updateThemeButtons();
+
+}
+
+
+function updateThemeButtons(){
+
+const light =
+document.getElementById("lightTheme");
+
+const dark =
+document.getElementById("darkTheme");
+
+if(!light || !dark){
+return;
+}
+
+if(document.body.classList.contains("dark")){
+
+dark.classList.add("active");
+light.classList.remove("active");
+
+}else{
+
+light.classList.add("active");
+dark.classList.remove("active");
+
+}
+
+}
+
+
+document.getElementById("lightTheme").onclick =
+function(){
+
+document.body.classList.remove("dark");
+
+localStorage.setItem(
+"ketabak_theme",
+"light"
+);
+
+updateThemeButtons();
+
+};
+
+
+document.getElementById("darkTheme").onclick =
+function(){
+
+document.body.classList.add("dark");
+
+localStorage.setItem(
+"ketabak_theme",
+"dark"
+);
+
+updateThemeButtons();
+
+};
+
+
+loadTheme();
+
+
+/* =========================
+   ESCAPE HTML
+========================= */
+
+function escapeHtml(text){
+
+const div =
+document.createElement("div");
+
+div.textContent =
+String(text ?? "");
+
+return div.innerHTML;
+
+}
+
+
+/* =========================
+   PROFILE
+========================= */
+
+async function loadProfile(){
+
+try{
+
+const {
+data:{user}
+} =
+await db.auth.getUser();
+
+
+if(!user){
+
+loginBtn.style.display="";
+signupBtn.style.display="";
+profileArea.style.display="none";
+
+return;
+
+}
+
+
+loginBtn.style.display="none";
+signupBtn.style.display="none";
+profileArea.style.display="block";
+
+
+let name =
+user.user_metadata?.full_name ||
+user.email?.split("@")[0] ||
+"المستخدم";
+
+
+let avatarUrl =
+user.user_metadata?.avatar_url ||
+"";
+
+
+try{
+
+const {
+data:profile
+} =
+await db
+.from("profiles")
+.select("*")
+.eq("id",user.id)
+.maybeSingle();
+
+
+if(profile){
+
+if(profile.full_name){
+name=profile.full_name;
+}
+
+if(profile.avatar_url){
+avatarUrl=profile.avatar_url;
+}
+
+}
+
+}catch(e){
+
+console.log(e);
+
+}
+
+
+profileName.textContent=name;
+
+menuName.textContent=name;
+
+
+if(avatarUrl){
+
+profileAvatar.innerHTML =
+`<img src="${escapeHtml(avatarUrl)}" alt="الصورة">`;
+
+}else{
+
+profileAvatar.textContent =
+name.charAt(0).toUpperCase();
+
+}
+
+
+document.getElementById("newName").value=name;
+
+
+await loadAuthorRoom(user.id);
+
+await loadMyBooks(user.id);
+
+
+}catch(error){
+
+console.error(
+"loadProfile:",
+error
+);
+
+}
+
+}
+
+
+/* =========================
+   PROFILE CREATION
+========================= */
+
+async function ensureProfile(user){
+
+if(!user){
+return;
+}
+
+try{
+
+const name =
+user.user_metadata?.full_name ||
+user.email?.split("@")[0] ||
+"المستخدم";
+
+
+const {
+data
+} =
+await db
+.from("profiles")
+.select("id")
+.eq("id",user.id)
+.maybeSingle();
+
+
+if(!data){
+
+await db
+.from("profiles")
+.insert({
+
+id:user.id,
+
+full_name:name
+
+});
+
+}
+
+}catch(error){
+
+console.log(
+"ensureProfile:",
+error
+);
+
+}
+
+}
+
+
+/* =========================
+   AUTHOR CODE
+========================= */
+
+function generateAuthorCode(){
+
+const chars =
+"ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+let code="AUTH-";
+
+
+for(let i=0;i<6;i++){
+
+code +=
+chars.charAt(
+Math.floor(
+Math.random()*chars.length
+)
+);
+
+}
+
+return code;
+
+}
+
+
+/* =========================
+   REGISTER AUTHOR
+========================= */
+
+async function registerAuthor(){
+
+try{
+
+authorMessage.textContent="";
+
+authorMessage.style.color="var(--danger)";
+
+
+const {
+data:{user},
+error:userError
+} =
+await db.auth.getUser();
+
+
+if(userError || !user){
+
+authorMessage.textContent =
+"يجب تسجيل الدخول أولًا.";
+
+return;
+
+}
+
+
+const fullName =
+document
+.getElementById("fullName")
+.value
+.trim();
+
+
+const category =
+document
+.getElementById("category")
+.value;
+
+
+const birthYear =
+Number(
+document
+.getElementById("birthYear")
+.value
+);
+
+
+const country =
+document
+.getElementById("country")
+.value;
+
+
+const countryCode =
+document
+.getElementById("countryCode")
+.value;
+
+
+const phone =
+document
+.getElementById("phone")
+.value
+.trim();
+
+
+if(!fullName){
+
+authorMessage.textContent =
+"اكتب الاسم الكامل.";
+
+return;
+
+}
+
+
+if(!category){
+
+authorMessage.textContent =
+"اختر مجال الكتب.";
+
+return;
+
+}
+
+
+if(!birthYear){
+
+authorMessage.textContent =
+"اكتب سنة الميلاد.";
+
+return;
+
+}
+
+
+if(birthYear > 2012){
+
+authorMessage.textContent =
+"سنة الميلاد يجب ألا تكون بعد 2012.";
+
+return;
+
+}
+
+
+if(birthYear < 1900){
+
+authorMessage.textContent =
+"اكتب سنة ميلاد صحيحة.";
+
+return;
+
+}
+
+
+if(!country){
+
+authorMessage.textContent =
+"اختر البلد.";
+
+return;
+
+}
+
+
+if(!phone){
+
+authorMessage.textContent =
+"اكتب رقم الهاتف.";
+
+return;
+
+}
+
+
+/* التحقق من المؤلف */
+
+const {
+data:existingAuthor,
+error:checkError
+} =
+await db
+.from("authors")
+.select("*")
+.eq("user_id",user.id)
+.maybeSingle();
+
+
+if(checkError){
+
+console.error(checkError);
+
+authorMessage.textContent =
+"حدث خطأ أثناء التحقق من حساب المؤلف.";
+
+return;
+
+}
+
+
+if(existingAuthor){
+
+authorMessage.style.color =
+"var(--success)";
+
+authorMessage.textContent =
+"أنت مسجل بالفعل كمؤلف.";
+
+await loadAuthorRoom(user.id);
+
+return;
+
+}
+
+
+const authorCode =
+generateAuthorCode();
+
+
+const {
+data,
+error
+} =
+await db
+.from("authors")
+.insert({
+
+id:user.id,
+
+user_id:user.id,
+
+full_name:fullName,
+
+category:category,
+
+birth_year:birthYear,
+
+country:country,
+
+phone:
+countryCode+" "+phone,
+
+author_code:authorCode
+
+})
+.select()
+.single();
+
+
+if(error){
+
+console.error(error);
+
+authorMessage.textContent =
+"حدث خطأ أثناء التسجيل: "+
+error.message;
+
+return;
+
+}
+
+
+/* تحديث اسم الحساب */
+
+await db.auth.updateUser({
+
+data:{
+full_name:fullName
+}
+
+});
+
+
+await db
+.from("profiles")
+.upsert({
+
+id:user.id,
+
+full_name:fullName
+
+});
+
+
+authorMessage.style.color =
+"var(--success)";
+
+
+authorMessage.textContent =
+"تم تسجيلك كمؤلف بنجاح!";
+
+
+const codeBox =
+document.createElement("div");
+
+
+codeBox.className =
+"author-code-box";
+
+
+codeBox.innerHTML = `
+
+<div>
+🎉 تم إنشاء غرفة المؤلف الخاصة بك
+</div>
+
+<span class="author-code">
+${escapeHtml(authorCode)}
+</span>
+
+<small>
+احتفظ بهذا الرمز لاستخدامه لاحقًا.
+</small>
+
+`;
+
+
+authorModal
+.querySelector(".modal")
+.appendChild(codeBox);
+
+
+await loadProfile();
+
+
+setTimeout(function(){
+
+authorModal.classList.remove("show");
+
+codeBox.remove();
+
+settingsModal.classList.add("show");
+
+},1800);
+
+
+}catch(error){
+
+console.error(error);
+
+authorMessage.textContent =
+"حدث خطأ غير متوقع.";
+
+}
+
+}
+
+
+/* =========================
+   AUTHOR ROOM
+========================= */
+
+async function loadAuthorRoom(userId){
+
+const container =
+document.getElementById("authorRoom");
+
+
+if(!container){
+return;
+}
+
+
+try{
+
+const {
+data,
+error
+} =
+await db
+.from("authors")
+.select("*")
+.eq("user_id",userId)
+.maybeSingle();
+
+
+if(error){
+
+console.error(error);
+
+container.innerHTML = `
+
+<div class="empty-books">
+لم يتم إنشاء غرفة مؤلف بعد.
+</div>
+
+`;
+
+return;
+
+}
+
+
+if(!data){
+
+container.innerHTML = `
+
+<div class="empty-books">
+أنت لست مسجلًا كمؤلف حتى الآن.
+</div>
+
+`;
+
+return;
+
+}
+
+
+container.innerHTML = `
+
+<div class="author-code-box">
+
+<div>
+✍️ غرفة المؤلف
+</div>
+
+<strong>
+${escapeHtml(data.full_name || "")}
+</strong>
+
+<br>
+
+<small>
+المجال:
+${escapeHtml(data.category || "")}
+</small>
+
+<br>
+
+<small>
+البلد:
+${escapeHtml(data.country || "")}
+</small>
+
+<span class="author-code">
+${escapeHtml(data.author_code || "غير متوفر")}
+</span>
+
+<button
+class="social-btn"
+onclick="openAuthorRoom()"
+>
+🚪 فتح غرفة المؤلف
+</button>
+
+</div>
+
+`;
+
+
+}catch(error){
+
+console.error(error);
+
+}
+
+}
+
+
+/* =========================
+   OPEN AUTHOR ROOM
+========================= */
+
+async function openAuthorRoom(){
+
+try{
+
+const {
+data:{user}
+} =
+await db.auth.getUser();
+
+
+if(!user){
+
+alert(
+"يجب تسجيل الدخول."
+);
+
+return;
+
+}
+
+
+const {
+data:author,
+error
+} =
+await db
+.from("authors")
+.select("author_code")
+.eq("user_id",user.id)
+.maybeSingle();
+
+
+if(error || !author){
+
+alert(
+"لم يتم إنشاء غرفة مؤلف لك."
+);
+
+return;
+
+}
+
+
+window.location.href =
+"author.html?code="+
+encodeURIComponent(
+author.author_code
+);
+
+
+}catch(error){
+
+console.error(error);
+
+alert(
+"حدث خطأ أثناء فتح غرفة المؤلف."
+);
+
+}
+
+}
+
+
+/* =========================
+   MY PUBLISHED BOOKS
+========================= */
+
+async function loadMyBooks(userId){
+
+const container =
+document.getElementById("myBooks");
+
+
+if(!container){
+return;
+}
+
+
+const {
+data,
+error
+} =
+await db
+.from("books")
+.select("*")
+.eq("user_id",userId)
+.order(
+"created_at",
+{ascending:false}
+);
+
+
+if(error){
+
+console.error(error);
+
+container.innerHTML = `
+
+<div class="empty-books">
+لا يمكن تحميل الكتب حاليًا.
+</div>
+
+`;
+
+return;
+
+}
+
+
+if(!data || data.length===0){
+
+container.innerHTML = `
+
+<div class="empty-books">
+لم تنشر أي كتاب حتى الآن.
+</div>
+
+`;
+
+return;
+
+}
+
+
+container.innerHTML =
+data
+.map(book => `
+
+<div class="my-book">
+
+<strong>
+${escapeHtml(book.title || "كتاب")}
+</strong>
+
+<span>
+${
+book.is_free
+?
+"مجاني"
+:
+(book.price || 0)+" ج.م"
+}
+</span>
+
+</div>
+
+`)
+.join("");
+
+}
+
+
+/* =========================
+   SETTINGS
+========================= */
+
+settingsButton.onclick =
+async function(){
+
+profileMenu.classList.remove("show");
+
+settingsModal.classList.add("show");
+
+await loadProfile();
+
+};
+
+
+document.getElementById("closeSettings").onclick =
+function(){
+
+settingsModal.classList.remove("show");
+
+};
+
+
+settingsModal.onclick =
+function(e){
+
+if(e.target === settingsModal){
+
+settingsModal.classList.remove("show");
+
+}
+
+};
+
+
+/* =========================
+   SAVE NAME
+========================= */
+
+document.getElementById("saveName").onclick =
+async function(){
+
+const name =
+document
+.getElementById("newName")
+.value
+.trim();
+
+
+if(!name){
+
+showSettingsMessage(
+"اكتب الاسم أولًا.",
+false
+);
+
+return;
+
+}
+
+
+const {
+data:{user}
+} =
+await db.auth.getUser();
+
+
+if(!user){
+
+showSettingsMessage(
+"يجب تسجيل الدخول.",
+false
+);
+
+return;
+
+}
+
+
+const {
+error
+} =
+await db.auth.updateUser({
+
+data:{
+full_name:name
+}
+
+});
+
+
+if(error){
+
+showSettingsMessage(
+error.message,
+false
+);
+
+return;
+
+}
+
+
+await db
+.from("profiles")
+.upsert({
+
+id:user.id,
+
+full_name:name
+
+});
+
+
+showSettingsMessage(
+"تم تغيير الاسم بنجاح ✓",
+true
+);
+
+
+await loadProfile();
+
+};
+
+
+/* =========================
+   PASSWORD
+========================= */
+
+document.getElementById("savePassword").onclick =
+async function(){
+
+const password =
+document
+.getElementById("newPassword")
+.value;
+
+
+if(password.length < 6){
+
+showSettingsMessage(
+"كلمة السر يجب أن تكون 6 أحرف على الأقل.",
+false
+);
+
+return;
+
+}
+
+
+const {
+error
+} =
+await db.auth.updateUser({
+
+password:password
+
+});
+
+
+if(error){
+
+showSettingsMessage(
+error.message,
+false
+);
+
+return;
+
+}
+
+
+document
+.getElementById("newPassword")
+.value="";
+
+
+showSettingsMessage(
+"تم تغيير كلمة السر بنجاح ✓",
+true
+);
+
+};
+
+
+/* =========================
+   SETTINGS MESSAGE
+========================= */
+
+function showSettingsMessage(
+text,
+success
+){
+
+settingsMessage.textContent =
+text;
+
+settingsMessage.style.color =
+success
+?
+"var(--success)"
+:
+"var(--danger)";
+
+}
+
+
+/* =========================
+   LOGOUT
+========================= */
+
+logoutButton.onclick =
+async function(){
+
+const {
+error
+} =
+await db.auth.signOut();
+
+
+if(error){
+
+alert(
+"حدث خطأ أثناء تسجيل الخروج."
+);
+
+return;
+
+}
+
+
+window.location.href =
+"index.html";
+
+};
+
+
+/* =========================
+   PROFILE MENU
+========================= */
+
+profileButton.onclick =
+function(e){
+
+e.stopPropagation();
+
+profileMenu.classList.toggle(
+"show"
+);
+
+};
+
+
+document.addEventListener(
+"click",
+function(e){
+
+if(!profileArea.contains(e.target)){
+
+profileMenu.classList.remove(
+"show"
+);
+
+}
+
+}
+);
+
+
+/* =========================
+   AUTHOR BUTTON
+========================= */
+
+document.getElementById("authorBtn").onclick =
+async function(){
+
+const {
+data:{user}
+} =
+await db.auth.getUser();
+
+
+if(!user){
+
+alert(
+"يجب تسجيل الدخول أولًا."
+);
+
+window.location.href =
+"login.html";
+
+return;
+
+}
+
+
+const {
+data:author
+} =
+await db
+.from("authors")
+.select("*")
+.eq("user_id",user.id)
+.maybeSingle();
+
+
+if(author){
+
+await loadAuthorRoom(user.id);
+
+settingsModal.classList.add("show");
+
+return;
+
+}
+
+
+authorModal.classList.add("show");
+
+};
+
+
+document.getElementById("closeAuthorModal").onclick =
+function(){
+
+authorModal.classList.remove("show");
+
+};
+
+
+authorModal.onclick =
+function(e){
+
+if(e.target === authorModal){
+
+authorModal.classList.remove("show");
+
+}
+
+};
+
+
+document.getElementById("registerAuthorBtn")
+.onclick =
+registerAuthor;
+
+
+/* =========================
+   AUTHOR ROOM MENU
+========================= */
+
+document.getElementById("authorRoomButton")
+.onclick =
+async function(){
+
+profileMenu.classList.remove("show");
+
+await openAuthorRoom();
+
+};
+
+
+/* =====================================================
+   SAVED BOOKS
+===================================================== */
+
+function getSavedBookIds(){
+
+try{
+
+return JSON.parse(
+localStorage.getItem("ketabak_saved_books") || "[]"
+);
+
+}catch(error){
+
+return [];
+
+}
+
+}
+
+
+async function loadSavedBooks(){
+
+savedBooksList.innerHTML = `
+
+<div class="empty-books">
+جاري تحميل كتبك...
+</div>
+
+`;
+
+
+const ids =
+getSavedBookIds();
+
+
+if(!ids.length){
+
+savedBooksList.innerHTML = `
+
+<div class="empty-books">
+📚 لم تحفظ أي كتاب حتى الآن.
+</div>
+
+`;
+
+return;
+
+}
+
+
+const {
+data,
+error
+} =
+await db
+.from("books")
+.select("*")
+.in("id",ids);
+
+
+if(error){
+
+console.error(error);
+
+savedBooksList.innerHTML = `
+
+<div class="empty-books">
+تعذر تحميل الكتب المحفوظة.
+</div>
+
+`;
+
+return;
+
+}
+
+
+if(!data || !data.length){
+
+savedBooksList.innerHTML = `
+
+<div class="empty-books">
+📚 لا توجد كتب محفوظة.
+</div>
+
+`;
+
+return;
+
+}
+
+
+savedBooksList.innerHTML =
+data
+.map(book => `
+
+<div class="my-book">
+
+<div class="saved-book-info">
+
+<strong>
+${escapeHtml(book.title || "كتاب")}
+</strong>
+
+<br>
+
+<small style="color:var(--muted)">
+${escapeHtml(book.author || "مؤلف غير معروف")}
+</small>
+
+</div>
+
+
+<button
+class="buy-book"
+onclick="openBook('${String(book.id).replace(/'/g,"\\'")}')"
+>
+📖 قراءة
+</button>
+
+</div>
+
+`)
+.join("");
+
+}
+
+
+/* فتح كتبي */
+
+myBooksButton.onclick =
+async function(){
+
+profileMenu.classList.remove("show");
+
+myBooksModal.classList.add("show");
+
+await loadSavedBooks();
+
+};
+
+
+document.getElementById("closeMyBooks").onclick =
+function(){
+
+myBooksModal.classList.remove("show");
+
+};
+
+
+myBooksModal.onclick =
+function(e){
+
+if(e.target === myBooksModal){
+
+myBooksModal.classList.remove("show");
+
+}
+
+};
+
+
+/* =====================================================
+   BOOKS
+===================================================== */
+
+async function loadBooks(){
+
+const latest =
+document.getElementById("latestBooks");
+
+const free =
+document.getElementById("freeBooks");
+
+
+latest.innerHTML =
+"<div class='empty-books'>جاري تحميل الكتب...</div>";
+
+free.innerHTML =
+"<div class='empty-books'>جاري تحميل الكتب...</div>";
+
+
+const {
+data,
+error
+} =
+await db
+.from("books")
+.select("*")
+.order(
+"created_at",
+{ascending:false}
+);
+
+
+if(error){
+
+console.error(
+"books error:",
+error
+);
+
+latest.innerHTML =
+"<div class='empty-books'>تعذر تحميل الكتب.</div>";
+
+free.innerHTML =
+"<div class='empty-books'>تعذر تحميل الكتب.</div>";
+
+return;
+
+}
+
+
+if(!data || data.length===0){
+
+latest.innerHTML =
+"<div class='empty-books'>لا توجد كتب منشورة حتى الآن.</div>";
+
+free.innerHTML =
+"<div class='empty-books'>لا توجد كتب مجانية حتى الآن.</div>";
+
+return;
+
+}
+
+
+/* أحدث الكتب */
+
+latest.innerHTML =
+data
+.slice(0,8)
+.map((book,index)=>
+renderBook(book,index)
+)
+.join("");
+
+
+/* الكتب المجانية */
+
+const freeBooks =
+data.filter(
+book =>
+book.is_free === true
+);
+
+
+if(freeBooks.length===0){
+
+free.innerHTML =
+"<div class='empty-books'>لا توجد كتب مجانية حتى الآن.</div>";
+
+}else{
+
+free.innerHTML =
+freeBooks
+.slice(0,8)
+.map((book,index)=>
+renderBook(book,index)
+)
+.join("");
+
+}
+
+}
+
+
+/* =====================================================
+   RENDER BOOK
+===================================================== */
+
+function renderBook(book,index){
+
+const cover =
+"cover-"+((index%4)+1);
+
+
+const price =
+book.is_free
+?
+`
+<span class="price free">
+مجاني
+</span>
+`
+:
+`
+<span class="price">
+${book.price || 0} ج.م
+</span>
+`;
+
+
+let coverImage;
+
+
+if(book.cover_url){
+
+coverImage = `
+
+<img
+src="${escapeHtml(book.cover_url)}"
+alt="${escapeHtml(book.title || "غلاف الكتاب")}"
+loading="lazy"
+onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+>
+
+<div
+class="book-cover-placeholder ${cover}"
+style="display:none"
+>
+📚
+</div>
+
+`;
+
+}else{
+
+coverImage = `
+
+<div class="book-cover-placeholder ${cover}">
+📚
+</div>
+
+`;
+
+}
+
+
+let button;
+
+
+if(book.is_free){
+
+button = `
+
+<button
+class="buy-book"
+onclick="openBook('${String(book.id).replace(/'/g,"\\'")}')"
+>
+📖 اقرأ
+</button>
+
+`;
+
+}else{
+
+button = `
+
+<button
+class="buy-book"
+onclick="buyBook('${encodeURIComponent(book.title || "")}','${book.price || 0}')"
+>
+🛒 شراء
+</button>
+
+`;
+
+}
+
+
+return `
+
+<article class="book-card">
+
+<div class="book-cover ${cover}">
+
+${coverImage}
+
+</div>
+
+
+<div class="book-info">
+
+<div class="book-title">
+
+${escapeHtml(
+book.title || "كتاب"
+)}
+
+</div>
+
+
+<div class="author">
+
+${escapeHtml(
+book.author || "مؤلف غير معروف"
+)}
+
+</div>
+
+
+<div class="book-bottom">
+
+${price}
+
+${button}
+
+</div>
+
+</div>
+
+</article>
+
+`;
+
+}
+
+
+/* =====================================================
+   BUY BOOK
+===================================================== */
+
+function buyBook(
+title,
+price
+){
+
+window.location.href =
+"payment.html?title="+
+title+
+"&price="+
+encodeURIComponent(price);
+
+}
+
+
+/* =====================================================
+   OPEN BOOK
+===================================================== */
+
+function openBook(id){
+
+if(!id){
+
+alert(
+"لم يتم العثور على رقم الكتاب."
+);
+
+return;
+
+}
+
+
+window.location.href =
+"book.html?id="+
+encodeURIComponent(id);
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+function searchBooks(){
+
+const value =
+document
+.getElementById("searchInput")
+.value
+.trim();
+
+
+if(!value){
+
+alert(
+"اكتب اسم الكتاب أولًا."
+);
+
+return;
+
+}
+
+
+window.location.href =
+"book.html?search="+
+encodeURIComponent(value);
+
+}
+
+
+document.getElementById("searchBtn")
+.onclick =
+searchBooks;
+
+
+document.getElementById("searchInput")
+.addEventListener(
+"keydown",
+function(e){
+
+if(e.key === "Enter"){
+
+searchBooks();
+
+}
+
+}
+);
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+async function loadStatistics(){
+
+const publishers =
+document.getElementById(
+"topPublishers"
+);
+
+
+const {
+data,
+error
+} =
+await db
+.from("books")
+.select("user_id");
+
+
+if(error || !data){
+
+publishers.innerHTML =
+"<div class='empty-books'>تعذر تحميل البيانات.</div>";
+
+return;
+
+}
+
+
+const counts={};
+
+
+data.forEach(
+book => {
+
+if(book.user_id){
+
+counts[book.user_id] =
+(
+counts[book.user_id] || 0
+) + 1;
+
+}
+
+}
+);
+
+
+const ids =
+Object.keys(counts)
+.sort(
+(a,b) =>
+counts[b] - counts[a]
+)
+.slice(0,5);
+
+
+if(!ids.length){
+
+publishers.innerHTML =
+"<div class='empty-books'>لا توجد بيانات.</div>";
+
+}else{
+
+
+const {
+data:profiles
+} =
+await db
+.from("profiles")
+.select(
+"id,full_name"
+)
+.in(
+"id",
+ids
+);
+
+
+const names={};
+
+
+(profiles || [])
+.forEach(
+p => {
+
+names[p.id] =
+p.full_name;
+
+}
+);
+
+
+publishers.innerHTML =
+ids
+.map(
+(id,index) => `
+
+<div class="ranking-item">
+
+<div class="rank-number">
+${index+1}
+</div>
+
+<div class="rank-info">
+
+<strong>
+${escapeHtml(
+names[id] || "مؤلف"
+)}
+</strong>
+
+<small>
+${counts[id]} كتاب
+</small>
+
+</div>
+
+</div>
+
+`
+)
+.join("");
+
+}
+
+
+/* أحدث الكتب */
+
+const {
+data:books
+} =
+await db
+.from("books")
+.select("*")
+.order(
+"created_at",
+{ascending:false}
+)
+.limit(5);
+
+
+const topBooks =
+document.getElementById(
+"topBooks"
+);
+
+
+if(!books || !books.length){
+
+topBooks.innerHTML =
+"<div class='empty-books'>لا توجد كتب.</div>";
+
+}else{
+
+topBooks.innerHTML =
+books
+.map(
+(book,index) => `
+
+<div class="ranking-item">
+
+<div class="rank-number">
+${index+1}
+</div>
+
+<div class="rank-info">
+
+<strong>
+${escapeHtml(
+book.title || "كتاب"
+)}
+</strong>
+
+<small>
+
+${
+book.is_free
+?
+"مجاني"
+:
+(book.price || 0)+" ج.م"
+}
+
+</small>
+
+</div>
+
+</div>
+
+`
+)
+.join("");
+
+}
+
+}
+
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+document.getElementById("discoverBtn")
+.onclick =
+function(){
+
+location.href =
+"book.html";
+
+};
+
+
+document.getElementById("freeBtn")
+.onclick =
+function(){
+
+location.href =
+"library.html";
+
+};
+
+
+loginBtn.onclick =
+function(){
+
+location.href =
+"login.html";
+
+};
+
+
+signupBtn.onclick =
+function(){
+
+location.href =
+"signup.html";
+
+};
+
+
+/* =====================================================
+   START
+===================================================== */
+
+document.addEventListener(
+"DOMContentLoaded",
+async function(){
+
+try{
+
+const {
+data:{user}
+} =
+await db.auth.getUser();
+
+
+if(user){
+
+await ensureProfile(user);
+
+}
+
+
+await loadProfile();
+
+await loadBooks();
+
+await loadStatistics();
+
+
+}catch(error){
+
+console.error(
+"START ERROR:",
+error
+);
+
+}
+
+}
+);
+
+
+/* =====================================================
+   AUTH STATE
+===================================================== */
+
+db.auth.onAuthStateChange(
+async function(event){
+
+if(
+event === "SIGNED_IN" ||
+event === "SIGNED_OUT"
+){
+
+setTimeout(
+function(){
+
+loadProfile();
+
+},
+100
+);
+
+}
+
+});
+
+
+</script>
+
+</body>
+</html>
